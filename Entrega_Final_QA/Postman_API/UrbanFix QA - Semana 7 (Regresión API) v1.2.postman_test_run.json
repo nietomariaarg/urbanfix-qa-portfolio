@@ -1,0 +1,5870 @@
+{
+	"id": "c9322731-9674-4544-a5df-d768b4782e1a",
+	"name": "UrbanFix QA - Semana 7 (Regresión API) v1.2",
+	"timestamp": "2026-12-23T03:29:11.437Z",
+	"collection_id": "51680245-c0b70595-6449-43c0-8b6a-d9244ef2b16a",
+	"folder_id": 0,
+	"environment_id": "51680245-a9189ae3-5491-4ab8-aec4-04186fbccd33",
+	"totalPass": 483,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-23T03:26:47.104Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "85e42f64-a94d-42a8-bced-eaff50c08eba",
+			"name": "CAT-001 · Consultar especialidades sin token",
+			"url": "https://urbanfix-api-test.onrender.com/api/especialidades",
+			"time": 12385,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"CAT-001 · Status 200": true,
+				"CAT-001 · 5 especialidades con category, name y licenseRequired": true,
+				"CAT-001 · licenseRequired true solo en ELECTRICITY y GAS": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CAT-001 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CAT-001 · 5 especialidades con category, name y licenseRequired": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CAT-001 · licenseRequired true solo en ELECTRICITY y GAS": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				12385
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"CAT-001 · Status 200": true,
+					"CAT-001 · 5 especialidades con category, name y licenseRequired": true,
+					"CAT-001 · licenseRequired true solo en ELECTRICITY y GAS": true
+				}
+			]
+		},
+		{
+			"id": "62d1a54b-0ffe-4db9-af9e-bf22d595c22a",
+			"name": "CAT-002 · Consultar barrios sin token",
+			"url": "https://urbanfix-api-test.onrender.com/api/barrios",
+			"time": 2532,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"CAT-002 · Status 200": true,
+				"CAT-002 · 48 barrios con id y name, sin repetidos": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CAT-002 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CAT-002 · 48 barrios con id y name, sin repetidos": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2532
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"CAT-002 · Status 200": true,
+					"CAT-002 · 48 barrios con id y name, sin repetidos": true
+				}
+			]
+		},
+		{
+			"id": "8d6b347d-96c0-4a8d-af8d-468d678f414c",
+			"name": "LOG-004 · Login exitoso (Administrador)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 1422,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-004 · Status 200": true,
+				"LOG-004 · accessToken, Bearer, expiresIn 3600 y rol ADMIN": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-004 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-004 · accessToken, Bearer, expiresIn 3600 y rol ADMIN": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1422
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-004 · Status 200": true,
+					"LOG-004 · accessToken, Bearer, expiresIn 3600 y rol ADMIN": true
+				}
+			]
+		},
+		{
+			"id": "bb2f599d-4189-42de-84c2-723fd0224ac0",
+			"name": "REG-001 · Registro exitoso (Cliente)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 743,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-001 · Status 201": true,
+				"REG-001 · identidad del Cliente, sin password, hash, token ni phone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-001 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-001 · identidad del Cliente, sin password, hash, token ni phone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				743
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-001 · Status 201": true,
+					"REG-001 · identidad del Cliente, sin password, hash, token ni phone": true
+				}
+			]
+		},
+		{
+			"id": "2d66b071-2ae3-42d7-82d3-782fdbafaa49",
+			"name": "REG-002 · Email duplicado",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 734,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-002 · Status 409": true,
+				"REG-002 · type /problems/email-already-registered": true,
+				"REG-002 · el detail no menciona el rol de la cuenta existente": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-002 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-002 · type /problems/email-already-registered": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-002 · el detail no menciona el rol de la cuenta existente": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				734
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-002 · Status 409": true,
+					"REG-002 · type /problems/email-already-registered": true,
+					"REG-002 · el detail no menciona el rol de la cuenta existente": true
+				}
+			]
+		},
+		{
+			"id": "19a34257-d18d-40bc-acf2-085b9ed331b0",
+			"name": "REG-007 · Registro exitoso (Técnico)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 2263,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-007 · Status 201": true,
+				"REG-007 · Técnico con approvalStatus PENDING, sin token ni password": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-007 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-007 · Técnico con approvalStatus PENDING, sin token ni password": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2263
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-007 · Status 201": true,
+					"REG-007 · Técnico con approvalStatus PENDING, sin token ni password": true
+				}
+			]
+		},
+		{
+			"id": "fcd64dc8-f97d-46e9-8763-68fed5352a82",
+			"name": "REG-013 · Registro con rol Administrador (vía API)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 186,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-013 · Status 400": true,
+				"REG-013 · type /problems/validation-error": true,
+				"REG-013 · errors identifica role": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-013 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-013 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-013 · errors identifica role": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				186
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-013 · Status 400": true,
+					"REG-013 · type /problems/validation-error": true,
+					"REG-013 · errors identifica role": true
+				}
+			]
+		},
+		{
+			"id": "9bacc2d2-93b4-491e-a2cb-d4ab3c19c4a3",
+			"name": "REG-015 · Contraseña de 7 caracteres",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 188,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-015 · Status 400": true,
+				"REG-015 · type /problems/validation-error": true,
+				"REG-015 · errors identifica password": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-015 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-015 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-015 · errors identifica password": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				188
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-015 · Status 400": true,
+					"REG-015 · type /problems/validation-error": true,
+					"REG-015 · errors identifica password": true
+				}
+			]
+		},
+		{
+			"id": "01a804c9-55a8-4767-9c6c-f2efe129bbca",
+			"name": "REG-017 · Email con mayúsculas (vía API)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 588,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-017 · Status 400": true,
+				"REG-017 · type /problems/validation-error": true,
+				"REG-017 · errors identifica email": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-017 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-017 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-017 · errors identifica email": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				588
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-017 · Status 400": true,
+					"REG-017 · type /problems/validation-error": true,
+					"REG-017 · errors identifica email": true
+				}
+			]
+		},
+		{
+			"id": "655a55d6-1f4a-411e-a909-77a4d21a28c3",
+			"name": "REG-018 · Técnico de Gas sin matrícula",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 175,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-018 · Status 400": true,
+				"REG-018 · type /problems/validation-error": true,
+				"REG-018 · errors identifica specialties[0].licenseNumber": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-018 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-018 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-018 · errors identifica specialties[0].licenseNumber": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				175
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-018 · Status 400": true,
+					"REG-018 · type /problems/validation-error": true,
+					"REG-018 · errors identifica specialties[0].licenseNumber": true
+				}
+			]
+		},
+		{
+			"id": "bdf13cff-53cb-4c94-9280-36fc0b0c872a",
+			"name": "REG-022 · Técnico sin barrios (vía API)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 183,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-022 · Status 400": true,
+				"REG-022 · type /problems/validation-error": true,
+				"REG-022 · errors identifica neighborhoodIds": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-022 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-022 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-022 · errors identifica neighborhoodIds": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				183
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-022 · Status 400": true,
+					"REG-022 · type /problems/validation-error": true,
+					"REG-022 · errors identifica neighborhoodIds": true
+				}
+			]
+		},
+		{
+			"id": "39e5e6ab-917f-4608-8806-7f8149a8d3b9",
+			"name": "REG-023 · Técnico sin teléfono (vía API)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 182,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-023 · Status 400": true,
+				"REG-023 · type /problems/validation-error": true,
+				"REG-023 · errors identifica phone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-023 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-023 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-023 · errors identifica phone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				182
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-023 · Status 400": true,
+					"REG-023 · type /problems/validation-error": true,
+					"REG-023 · errors identifica phone": true
+				}
+			]
+		},
+		{
+			"id": "62131333-aafd-464a-a31b-b25f0f7cfcbb",
+			"name": "REG-024 · Cliente sin teléfono (vía API)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 171,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-024 · Status 400": true,
+				"REG-024 · type /problems/validation-error": true,
+				"REG-024 · errors identifica phone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-024 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-024 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-024 · errors identifica phone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				171
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-024 · Status 400": true,
+					"REG-024 · type /problems/validation-error": true,
+					"REG-024 · errors identifica phone": true
+				}
+			]
+		},
+		{
+			"id": "218751d2-cf58-4398-a04e-84554631a907",
+			"name": "REG-054 · Teléfono móvil de 14 dígitos",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 171,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-054 · Status 400": true,
+				"REG-054 · type /problems/validation-error": true,
+				"REG-054 · errors identifica phone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-054 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-054 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-054 · errors identifica phone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				171
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-054 · Status 400": true,
+					"REG-054 · type /problems/validation-error": true,
+					"REG-054 · errors identifica phone": true
+				}
+			]
+		},
+		{
+			"id": "403e6ade-eafd-40ed-ac32-de41698a1e73",
+			"name": "REG-056 · Teléfono fijo de 11 dígitos",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 194,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-056 · Status 400": true,
+				"REG-056 · type /problems/validation-error": true,
+				"REG-056 · errors identifica phone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-056 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-056 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-056 · errors identifica phone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				194
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-056 · Status 400": true,
+					"REG-056 · type /problems/validation-error": true,
+					"REG-056 · errors identifica phone": true
+				}
+			]
+		},
+		{
+			"id": "c2b4f527-683c-404b-ac04-2f8621841b26",
+			"name": "REG-064 · Registro con JSON mal formado",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 171,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG-064 · Status 400": true,
+				"REG-064 · type /problems/invalid-json": true,
+				"REG-064 · detail en español sobre JSON válido y sin errors": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-064 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-064 · type /problems/invalid-json": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG-064 · detail en español sobre JSON válido y sin errors": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				171
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG-064 · Status 400": true,
+					"REG-064 · type /problems/invalid-json": true,
+					"REG-064 · detail en español sobre JSON válido y sin errors": true
+				}
+			]
+		},
+		{
+			"id": "ff21a983-a2de-4d05-b8bf-c8315e029481",
+			"name": "PREP · Registrar Cliente B",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 751,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Cliente B · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Cliente B · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				751
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Cliente B · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "d9c2b3d9-ac17-4aab-987d-480814271a22",
+			"name": "PREP · Registrar Cliente S (para suspensión)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 791,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Cliente S · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Cliente S · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				791
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Cliente S · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "ad9bb160-981e-4694-883e-015d1563f6a3",
+			"name": "PREP · Registrar Técnico B",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/register",
+			"time": 1496,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Técnico B · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Técnico B · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1496
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Técnico B · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "09db6dc6-723e-441f-8959-4a0853616467",
+			"name": "LOG-001 · Login exitoso (Cliente)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 979,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-001 · Status 200": true,
+				"LOG-001 · accessToken, Bearer, expiresIn 3600, rol CLIENT y lastLoginAt null en el primer login": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-001 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-001 · accessToken, Bearer, expiresIn 3600, rol CLIENT y lastLoginAt null en el primer login": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				979
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-001 · Status 200": true,
+					"LOG-001 · accessToken, Bearer, expiresIn 3600, rol CLIENT y lastLoginAt null en el primer login": true
+				}
+			]
+		},
+		{
+			"id": "59ada1bc-4408-4c3e-8a8d-cdc64ab0075b",
+			"name": "LOG-005 · Contraseña incorrecta",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 872,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-005 · Status 401": true,
+				"LOG-005 · type /problems/invalid-credentials": true,
+				"Header WWW-Authenticate: Bearer realm=urbanfix": true,
+				"LOG-005 · sin accessToken": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-005 · Status 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-005 · type /problems/invalid-credentials": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Header WWW-Authenticate: Bearer realm=urbanfix": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-005 · sin accessToken": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				872
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-005 · Status 401": true,
+					"LOG-005 · type /problems/invalid-credentials": true,
+					"Header WWW-Authenticate: Bearer realm=urbanfix": true,
+					"LOG-005 · sin accessToken": true
+				}
+			]
+		},
+		{
+			"id": "ced435de-c05a-41be-910e-c9f53beb550f",
+			"name": "LOG-003 · Login de Técnico pendiente de aprobación",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 996,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-003 · Status 200": true,
+				"LOG-003 · rol TECHNICIAN con approvalStatus PENDING": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-003 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-003 · rol TECHNICIAN con approvalStatus PENDING": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				996
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-003 · Status 200": true,
+					"LOG-003 · rol TECHNICIAN con approvalStatus PENDING": true
+				}
+			]
+		},
+		{
+			"id": "a6986f04-45fc-4136-9af0-8d6492716ad9",
+			"name": "PREP · Login Cliente B",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 1016,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Cliente B · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Cliente B · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1016
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Cliente B · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "f6a41dd0-f74b-4cb2-bc92-d2c8862b838f",
+			"name": "PREP · Login Cliente S",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 979,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Cliente S · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Cliente S · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				979
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Cliente S · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "129f59e0-61e3-46e5-9a13-c87d872d0313",
+			"name": "PREP · Login Técnico B",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 1034,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Técnico B · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Técnico B · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1034
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Técnico B · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "f754dc88-ddf5-4edd-aca8-42790b942dad",
+			"name": "ACC-001 · Cliente accede a ruta de Administrador",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios",
+			"time": 423,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-001 · Status 403": true,
+				"ACC-001 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-001 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-001 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				423
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-001 · Status 403": true,
+					"ACC-001 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "b829c855-d0aa-46e9-9543-4a54d541c7b3",
+			"name": "ACC-003 · Ruta de Administrador sin token",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios",
+			"time": 189,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-003 · Status 401": true,
+				"ACC-003 · type /problems/authentication-required": true,
+				"Header WWW-Authenticate: Bearer realm=urbanfix": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-003 · Status 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-003 · type /problems/authentication-required": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Header WWW-Authenticate: Bearer realm=urbanfix": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				189
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-003 · Status 401": true,
+					"ACC-003 · type /problems/authentication-required": true,
+					"Header WWW-Authenticate: Bearer realm=urbanfix": true
+				}
+			]
+		},
+		{
+			"id": "c0d5757f-3f28-40d2-b398-ead0aea4b347",
+			"name": "ACC-004 · Ruta de Administrador con token inválido",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios",
+			"time": 173,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-004 · Status 401": true,
+				"ACC-004 · type /problems/invalid-token": true,
+				"Header WWW-Authenticate: Bearer realm=urbanfix": true,
+				"ACC-004 · WWW-Authenticate con error=invalid_token": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-004 · Status 401": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-004 · type /problems/invalid-token": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Header WWW-Authenticate: Bearer realm=urbanfix": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-004 · WWW-Authenticate con error=invalid_token": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				173
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-004 · Status 401": true,
+					"ACC-004 · type /problems/invalid-token": true,
+					"Header WWW-Authenticate: Bearer realm=urbanfix": true,
+					"ACC-004 · WWW-Authenticate con error=invalid_token": true
+				}
+			]
+		},
+		{
+			"id": "52b40f0e-5acb-4f96-b523-51dc215a03f7",
+			"name": "ACC-005 · Administrador lista usuarios",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios",
+			"time": 671,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-005 · Status 200": true,
+				"ACC-005 · lista con solo id, name, email, role, accountStatus y createdAt (sin phone ni passwordHash)": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-005 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-005 · lista con solo id, name, email, role, accountStatus y createdAt (sin phone ni passwordHash)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				671
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-005 · Status 200": true,
+					"ACC-005 · lista con solo id, name, email, role, accountStatus y createdAt (sin phone ni passwordHash)": true
+				}
+			]
+		},
+		{
+			"id": "fe75493b-0210-4491-8a44-5f7d41f0146b",
+			"name": "ACC-006 · Técnico pendiente intenta operar con ofertas",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 415,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-006 · Status 403": true,
+				"ACC-006 · type /problems/technician-not-approved": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-006 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-006 · type /problems/technician-not-approved": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				415
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-006 · Status 403": true,
+					"ACC-006 · type /problems/technician-not-approved": true
+				}
+			]
+		},
+		{
+			"id": "0ece7cca-2819-4d20-8fae-1ff2addb814a",
+			"name": "ACC-009 · Cliente accede a ruta de Técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 415,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-009 · Status 403": true,
+				"ACC-009 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-009 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-009 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				415
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-009 · Status 403": true,
+					"ACC-009 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "eaa02fb7-de23-4a67-9e12-159dbe239ddb",
+			"name": "ADM-006.1 · Admin ve el perfil pendiente en el listado",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/tecnicos",
+			"time": 1599,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-006.1 · Status 200": true,
+				"ADM-006.1 · el técnico registrado figura en el listado": true,
+				"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.1 · el técnico registrado figura en el listado": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1599
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-006.1 · Status 200": true,
+					"ADM-006.1 · el técnico registrado figura en el listado": true,
+					"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": true
+				}
+			]
+		},
+		{
+			"id": "6f3fe2ff-68ea-4efe-af6e-89b8fa39b543",
+			"name": "ADM-006.2 · Admin consulta el detalle del perfil",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/tecnicos/701d1b09-d443-4ddd-b63e-124abf51a331",
+			"time": 762,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-006.2 · Status 200": true,
+				"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				762
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-006.2 · Status 200": true,
+					"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio": true
+				}
+			]
+		},
+		{
+			"id": "4ec748cf-d42d-48a1-a783-352d8ac63b8e",
+			"name": "ADM-006.3 · Admin aprueba al técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/tecnicos/701d1b09-d443-4ddd-b63e-124abf51a331/aprobacion",
+			"time": 1733,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-006.3 · Status 200": true,
+				"ADM-006.3 · approvalStatus APPROVED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.3 · approvalStatus APPROVED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1733
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-006.3 · Status 200": true,
+					"ADM-006.3 · approvalStatus APPROVED": true
+				}
+			]
+		},
+		{
+			"id": "168aac58-7829-41f4-82d8-deba0a655238",
+			"name": "ADM-006.4 · Repetir la aprobación (mismo valor)",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/tecnicos/701d1b09-d443-4ddd-b63e-124abf51a331/aprobacion",
+			"time": 1125,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-006.4 · Status 200": true,
+				"ADM-006.4 · sigue APPROVED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.4 · sigue APPROVED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1125
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-006.4 · Status 200": true,
+					"ADM-006.4 · sigue APPROVED": true
+				}
+			]
+		},
+		{
+			"id": "968c0703-e94e-4a70-bae4-ea57a1530f7f",
+			"name": "PREP · Admin aprueba a Técnico B",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/tecnicos/1b5cab3b-b501-4fe9-b782-803f6089196a/aprobacion",
+			"time": 1737,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Técnico B · Status 200": true,
+				"PREP Técnico B · APPROVED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Técnico B · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Técnico B · APPROVED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1737
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Técnico B · Status 200": true,
+					"PREP Técnico B · APPROVED": true
+				}
+			]
+		},
+		{
+			"id": "ab1a16af-3733-436a-bac3-d9aad1ea2840",
+			"name": "LOG-002 · Login exitoso (Técnico aprobado)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 1010,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-002 · Status 200": true,
+				"LOG-002 · rol TECHNICIAN con approvalStatus APPROVED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-002 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-002 · rol TECHNICIAN con approvalStatus APPROVED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1010
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-002 · Status 200": true,
+					"LOG-002 · rol TECHNICIAN con approvalStatus APPROVED": true
+				}
+			]
+		},
+		{
+			"id": "e8286665-c5ed-401c-89e5-010ed65fee19",
+			"name": "ADM-006.5 · El técnico aprobado ya puede ver sus ofertas",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 787,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-006.5 · Status 200": true,
+				"ADM-006.5 · devuelve una lista": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.5 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-006.5 · devuelve una lista": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				787
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-006.5 · Status 200": true,
+					"ADM-006.5 · devuelve una lista": true
+				}
+			]
+		},
+		{
+			"id": "2c0ade33-4b02-4de3-9ac6-293de4624e71",
+			"name": "ACC-010 · Técnico aprobado accede a ruta de Cliente",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 410,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-010 · Status 403": true,
+				"ACC-010 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-010 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-010 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				410
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-010 · Status 403": true,
+					"ACC-010 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "d252d1ac-25ee-42ab-bcde-e1d8e95bb7a4",
+			"name": "SOL-001 · Técnico aprobado intenta crear una solicitud",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 411,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-001 · Status 403": true,
+				"SOL-001 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-001 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-001 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				411
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-001 · Status 403": true,
+					"SOL-001 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "5cdc1b83-c267-47af-937f-1229c5070078",
+			"name": "SOL-006 · Descripción de 19 caracteres",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 421,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-006 · Status 400": true,
+				"SOL-006 · type /problems/validation-error": true,
+				"SOL-006 · errors identifica description": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-006 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-006 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-006 · errors identifica description": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				421
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-006 · Status 400": true,
+					"SOL-006 · type /problems/validation-error": true,
+					"SOL-006 · errors identifica description": true
+				}
+			]
+		},
+		{
+			"id": "21b6cae5-9af4-4e59-9783-c73578c9437a",
+			"name": "SOL-009 · Descripción de 501 caracteres",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 412,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-009 · Status 400": true,
+				"SOL-009 · type /problems/validation-error": true,
+				"SOL-009 · errors identifica description": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-009 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-009 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-009 · errors identifica description": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				412
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-009 · Status 400": true,
+					"SOL-009 · type /problems/validation-error": true,
+					"SOL-009 · errors identifica description": true
+				}
+			]
+		},
+		{
+			"id": "08cbc80d-706f-4e59-9660-0c4a819e86f9",
+			"name": "SOL-010 · Sin calle",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 420,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-010 · Status 400": true,
+				"SOL-010 · type /problems/validation-error": true,
+				"SOL-010 · errors identifica street": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-010 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-010 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-010 · errors identifica street": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				420
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-010 · Status 400": true,
+					"SOL-010 · type /problems/validation-error": true,
+					"SOL-010 · errors identifica street": true
+				}
+			]
+		},
+		{
+			"id": "42cc7a00-b25b-4da2-894c-0b0122df2a6b",
+			"name": "SOL-012 · Cliente fuerza estado COMPLETED al crear",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 415,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-012 · Status 400": true,
+				"SOL-012 · type /problems/validation-error": true,
+				"SOL-012 · errors identifica status": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-012 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-012 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-012 · errors identifica status": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				415
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-012 · Status 400": true,
+					"SOL-012 · type /problems/validation-error": true,
+					"SOL-012 · errors identifica status": true
+				}
+			]
+		},
+		{
+			"id": "b31efb77-70e3-41d9-8746-8005aeda5fc4",
+			"name": "SOL-014 · Sin técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 409,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-014 · Status 400": true,
+				"SOL-014 · type /problems/validation-error": true,
+				"SOL-014 · errors identifica technicianId": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-014 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-014 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-014 · errors identifica technicianId": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				409
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-014 · Status 400": true,
+					"SOL-014 · type /problems/validation-error": true,
+					"SOL-014 · errors identifica technicianId": true
+				}
+			]
+		},
+		{
+			"id": "fb7d60d5-3a58-43bc-8732-aa81a9acf7f9",
+			"name": "SOL-007 · Descripción de 20 caracteres (crea la solicitud principal)",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1830,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-007 · Status 201": true,
+				"SOL-007 · status PENDING, header Location y oferta PENDING al técnico por 24 h": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-007 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-007 · status PENDING, header Location y oferta PENDING al técnico por 24 h": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1830
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-007 · Status 201": true,
+					"SOL-007 · status PENDING, header Location y oferta PENDING al técnico por 24 h": true
+				}
+			]
+		},
+		{
+			"id": "82fe965f-f357-4bd5-87c8-eb6e618cf74e",
+			"name": "PREP · Cliente B crea su propia solicitud",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1867,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP Cliente B · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP Cliente B · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1867
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP Cliente B · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "a466f5d3-2d16-4da5-941c-0a60756db119",
+			"name": "FLU-002.1 · Búsqueda de técnicos: aparece el aprobado y disponible, sin nombre ni teléfono",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?category=ELECTRICITY&neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60",
+			"time": 1615,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-002.1 · Status 200": true,
+				"FLU-002.1 · incluye al técnico aprobado y ningún elemento trae name, phone ni email": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.1 · incluye al técnico aprobado y ningún elemento trae name, phone ni email": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1615
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-002.1 · Status 200": true,
+					"FLU-002.1 · incluye al técnico aprobado y ningún elemento trae name, phone ni email": true
+				}
+			]
+		},
+		{
+			"id": "288d7b84-8523-459e-b16e-5a1e7f4bff0b",
+			"name": "FLU-002.2 · Búsqueda sin category",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60",
+			"time": 420,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-002.2 · Status 400": true,
+				"FLU-002.2 · type /problems/validation-error": true,
+				"FLU-002.2 · errors identifica category": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.2 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.2 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.2 · errors identifica category": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				420
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-002.2 · Status 400": true,
+					"FLU-002.2 · type /problems/validation-error": true,
+					"FLU-002.2 · errors identifica category": true
+				}
+			]
+		},
+		{
+			"id": "f61b0203-7e25-48c5-b894-1ba5c9eb5a12",
+			"name": "FLU-002.3 · Búsqueda con token de Técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?category=ELECTRICITY&neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60",
+			"time": 409,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-002.3 · Status 403": true,
+				"FLU-002.3 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.3 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.3 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				409
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-002.3 · Status 403": true,
+					"FLU-002.3 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "5c4883eb-247a-43bf-b5ec-03d471d209a8",
+			"name": "SOL-003 · Cada Cliente ve solo sus solicitudes (Cliente B)",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 1348,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-003 · Status 200": true,
+				"SOL-003 · Cliente B ve la suya y no la de Cliente A": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-003 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-003 · Cliente B ve la suya y no la de Cliente A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1348
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-003 · Status 200": true,
+					"SOL-003 · Cliente B ve la suya y no la de Cliente A": true
+				}
+			]
+		},
+		{
+			"id": "f8a8dee1-3d85-4031-b9ca-64cca2e072b7",
+			"name": "SOL-003 · Cada Cliente ve solo sus solicitudes (Cliente A, chequeo simétrico)",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 757,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-003 · Status 200": true,
+				"SOL-003 · Cliente A ve la suya y no la de Cliente B": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-003 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-003 · Cliente A ve la suya y no la de Cliente B": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				757
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-003 · Status 200": true,
+					"SOL-003 · Cliente A ve la suya y no la de Cliente B": true
+				}
+			]
+		},
+		{
+			"id": "2142691a-0e8d-4b1b-987b-19f3ba8dca0d",
+			"name": "SOL-004 · Cliente B pide por id la solicitud de Cliente A",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 771,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-004 · Status 404": true,
+				"SOL-004 · type /problems/not-found": true,
+				"SOL-004 · no se filtran datos de la solicitud ajena": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-004 · Status 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-004 · type /problems/not-found": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-004 · no se filtran datos de la solicitud ajena": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				771
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-004 · Status 404": true,
+					"SOL-004 · type /problems/not-found": true,
+					"SOL-004 · no se filtran datos de la solicitud ajena": true
+				}
+			]
+		},
+		{
+			"id": "f2d100fd-8aed-4d32-ab22-b4e810b47ef1",
+			"name": "SOL-004 · Control: Cliente A pide su propia solicitud",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 788,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"SOL-004 control · Status 200": true,
+				"SOL-004 control · es la solicitud PENDING de A": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-004 control · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"SOL-004 control · es la solicitud PENDING de A": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				788
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"SOL-004 control · Status 200": true,
+					"SOL-004 control · es la solicitud PENDING de A": true
+				}
+			]
+		},
+		{
+			"id": "e30337d2-19b9-40e5-9ce0-484589cdc956",
+			"name": "CON-003 · Técnico B (sin relación) intenta aceptar una solicitud ofrecida al técnico A",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/aceptar",
+			"time": 887,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"CON-003 · Status 404": true,
+				"CON-003 · type /problems/not-found": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CON-003 · Status 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CON-003 · type /problems/not-found": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				887
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"CON-003 · Status 404": true,
+					"CON-003 · type /problems/not-found": true
+				}
+			]
+		},
+		{
+			"id": "21b9f619-3175-450b-b83c-60c4496fb691",
+			"name": "CON-003 · Verificación: la solicitud sigue PENDING y sin técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 769,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"CON-003 verif. · Status 200": true,
+				"CON-003 verif. · PENDING y technicianId null": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CON-003 verif. · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"CON-003 verif. · PENDING y technicianId null": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				769
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"CON-003 verif. · Status 200": true,
+					"CON-003 verif. · PENDING y technicianId null": true
+				}
+			]
+		},
+		{
+			"id": "dd43f1fb-eb67-4ac7-9fa1-7a59f3171e48",
+			"name": "FLU-007.1 · Técnico destinatario, antes de aceptar: sin dirección ni teléfono",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 771,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-007.1 · Status 200": true,
+				"FLU-007.1 · sin address ni clientPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.1 · sin address ni clientPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				771
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-007.1 · Status 200": true,
+					"FLU-007.1 · sin address ni clientPhone": true
+				}
+			]
+		},
+		{
+			"id": "8c28bf6a-2581-4e96-89b9-1a4ae4201548",
+			"name": "FLU-007.2 · Cliente, antes de aceptar: sin teléfono del técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 778,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-007.2 · Status 200": true,
+				"FLU-007.2 · sin technicianPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.2 · sin technicianPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				778
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-007.2 · Status 200": true,
+					"FLU-007.2 · sin technicianPhone": true
+				}
+			]
+		},
+		{
+			"id": "e534147d-2c61-46a7-80fc-3538b39ea604",
+			"name": "FLU-001.2 · Técnico acepta la oferta",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/aceptar",
+			"time": 2101,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-001.2 · Status 200": true,
+				"FLU-001.2 · ACCEPTED, técnico asignado, acceptedAt y oferta ACCEPTED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.2 · ACCEPTED, técnico asignado, acceptedAt y oferta ACCEPTED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2101
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-001.2 · Status 200": true,
+					"FLU-001.2 · ACCEPTED, técnico asignado, acceptedAt y oferta ACCEPTED": true
+				}
+			]
+		},
+		{
+			"id": "b5178efa-336c-45e9-8d4c-a3e571251c69",
+			"name": "EST-005 · Reintento de aceptación del mismo técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/aceptar",
+			"time": 1371,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"EST-005 · Status 200": true,
+				"EST-005 · mismo acceptedAt, sigue ACCEPTED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-005 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-005 · mismo acceptedAt, sigue ACCEPTED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1371
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"EST-005 · Status 200": true,
+					"EST-005 · mismo acceptedAt, sigue ACCEPTED": true
+				}
+			]
+		},
+		{
+			"id": "d5ad052b-b397-495a-ac21-ad4213453dc5",
+			"name": "FLU-007.3 · Técnico asignado: ve dirección y teléfono del cliente",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 770,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-007.3 · Status 200": true,
+				"FLU-007.3 · address completa y clientPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.3 · address completa y clientPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				770
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-007.3 · Status 200": true,
+					"FLU-007.3 · address completa y clientPhone": true
+				}
+			]
+		},
+		{
+			"id": "d45bbf7e-58a0-4af5-a214-796f61d9ad64",
+			"name": "FLU-007.4 · Cliente titular: ve nombre y teléfono del técnico tras aceptar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 776,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-007.4 · Status 200": true,
+				"FLU-007.4 · technicianName y technicianPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.4 · technicianName y technicianPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				776
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-007.4 · Status 200": true,
+					"FLU-007.4 · technicianName y technicianPhone": true
+				}
+			]
+		},
+		{
+			"id": "a5e02559-a3b3-4c8d-b664-b7373f2eeb6d",
+			"name": "FLU-007.5 · El listado del Cliente no trae el teléfono del técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 779,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-007.5 · Status 200": true,
+				"FLU-007.5 · ningún elemento trae technicianPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.5 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-007.5 · ningún elemento trae technicianPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				779
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-007.5 · Status 200": true,
+					"FLU-007.5 · ningún elemento trae technicianPhone": true
+				}
+			]
+		},
+		{
+			"id": "c8defa41-d755-4cae-a0df-b836cab4fa7a",
+			"name": "ADM-001 · Admin lista todas las solicitudes, sin dirección ni teléfono",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/solicitudes",
+			"time": 1012,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-001 · Status 200": true,
+				"ADM-001 · lista con barrio, clientName y clientEmail; sin dirección ni teléfono": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-001 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-001 · lista con barrio, clientName y clientEmail; sin dirección ni teléfono": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1012
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-001 · Status 200": true,
+					"ADM-001 · lista con barrio, clientName y clientEmail; sin dirección ni teléfono": true
+				}
+			]
+		},
+		{
+			"id": "57195461-9d7d-4a0f-9138-aa2edc2bc7b5",
+			"name": "ADM-002 · Cliente no accede al listado administrativo",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/solicitudes",
+			"time": 404,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-002 · Status 403": true,
+				"ADM-002 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-002 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-002 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				404
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-002 · Status 403": true,
+					"ADM-002 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "5169a4c6-ef6c-4c31-82a0-a92c944a7a36",
+			"name": "ADM-002 · Técnico no accede al listado administrativo",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/solicitudes",
+			"time": 406,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-002 · Status 403": true,
+				"ADM-002 · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-002 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-002 · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				406
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-002 · Status 403": true,
+					"ADM-002 · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "dee15c46-960c-4d2d-82e1-62dbc48fde93",
+			"name": "FLU-002.4 · Mientras tiene un trabajo activo, el técnico no aparece en la búsqueda",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?category=ELECTRICITY&neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60",
+			"time": 872,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-002.4 · Status 200": true,
+				"FLU-002.4 · el técnico A no figura": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.4 · el técnico A no figura": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				872
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-002.4 · Status 200": true,
+					"FLU-002.4 · el técnico A no figura": true
+				}
+			]
+		},
+		{
+			"id": "b3c9a4e4-19b3-4938-a84f-733d64716d4f",
+			"name": "EST-003 · Cliente cancela una solicitud ACCEPTED",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/cancelar",
+			"time": 1125,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"EST-003 · Status 409": true,
+				"EST-003 · type /problems/invalid-state": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-003 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-003 · type /problems/invalid-state": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1125
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"EST-003 · Status 409": true,
+					"EST-003 · type /problems/invalid-state": true
+				}
+			]
+		},
+		{
+			"id": "81a95533-58d0-4f5d-9b03-3add1c6b0860",
+			"name": "FLU-009 · Técnico B intenta iniciar la solicitud de otro técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/iniciar",
+			"time": 890,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-009 · Status 404": true,
+				"FLU-009 · type /problems/not-found": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-009 · Status 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-009 · type /problems/not-found": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				890
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-009 · Status 404": true,
+					"FLU-009 · type /problems/not-found": true
+				}
+			]
+		},
+		{
+			"id": "d37fded4-cb36-4ceb-baea-97b3de3b304f",
+			"name": "EST-004 · Completar una solicitud ACCEPTED sin iniciar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/completar",
+			"time": 1368,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"EST-004 · Status 409": true,
+				"EST-004 · type /problems/invalid-state": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-004 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-004 · type /problems/invalid-state": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1368
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"EST-004 · Status 409": true,
+					"EST-004 · type /problems/invalid-state": true
+				}
+			]
+		},
+		{
+			"id": "0e4fe57d-8b2d-412a-86a7-7828504ac72e",
+			"name": "FLU-001.3 · Técnico inicia el trabajo",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/iniciar",
+			"time": 1486,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-001.3 · Status 200": true,
+				"FLU-001.3 · IN_PROGRESS con updatedAt": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.3 · IN_PROGRESS con updatedAt": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1486
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-001.3 · Status 200": true,
+					"FLU-001.3 · IN_PROGRESS con updatedAt": true
+				}
+			]
+		},
+		{
+			"id": "bc46675b-2c59-48b4-b8cc-10d25f331f83",
+			"name": "FLU-001.3b · Reintento de inicio: 200 sin cambiar updatedAt",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/iniciar",
+			"time": 1364,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-001.3b · Status 200": true,
+				"FLU-001.3b · mismo updatedAt": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.3b · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.3b · mismo updatedAt": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1364
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-001.3b · Status 200": true,
+					"FLU-001.3b · mismo updatedAt": true
+				}
+			]
+		},
+		{
+			"id": "9d884858-e60c-41ff-a9a4-15b65df486ac",
+			"name": "FLU-001.4 · Técnico completa el trabajo",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/completar",
+			"time": 1493,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-001.4 · Status 200": true,
+				"FLU-001.4 · COMPLETED con completedAt": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.4 · COMPLETED con completedAt": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1493
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-001.4 · Status 200": true,
+					"FLU-001.4 · COMPLETED con completedAt": true
+				}
+			]
+		},
+		{
+			"id": "a6d80db4-38c1-42b5-8656-8ba3287c793d",
+			"name": "FLU-001.5 · El Cliente ve la solicitud COMPLETED",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 1344,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-001.5 · Status 200": true,
+				"FLU-001.5 · COMPLETED con acceptedAt y technicianName": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.5 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-001.5 · COMPLETED con acceptedAt y technicianName": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1344
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-001.5 · Status 200": true,
+					"FLU-001.5 · COMPLETED con acceptedAt y technicianName": true
+				}
+			]
+		},
+		{
+			"id": "c876073d-67fb-47c2-ae4b-0b5a76d990ee",
+			"name": "FLU-008.1 · Después de completar, el detalle del técnico no trae dirección ni teléfono",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867",
+			"time": 750,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-008.1 · Status 200": true,
+				"FLU-008.1 · sin address ni clientPhone": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-008.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-008.1 · sin address ni clientPhone": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				750
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-008.1 · Status 200": true,
+					"FLU-008.1 · sin address ni clientPhone": true
+				}
+			]
+		},
+		{
+			"id": "7c96373d-e09c-4b83-92f0-c832b08fafa7",
+			"name": "FLU-008.2 · Después de completar, el historial del técnico tampoco",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnico/trabajos",
+			"time": 633,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-008.2 · Status 200": true,
+				"FLU-008.2 · el trabajo figura COMPLETED, sin dirección ni teléfono": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-008.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-008.2 · el trabajo figura COMPLETED, sin dirección ni teléfono": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				633
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-008.2 · Status 200": true,
+					"FLU-008.2 · el trabajo figura COMPLETED, sin dirección ni teléfono": true
+				}
+			]
+		},
+		{
+			"id": "48333ab2-b43b-4d88-8c5f-61a2835d7321",
+			"name": "FLU-002.5 · Al completar, el técnico vuelve a aparecer en la búsqueda",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?category=ELECTRICITY&neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60",
+			"time": 869,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-002.5 · Status 200": true,
+				"FLU-002.5 · el técnico A figura de nuevo": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.5 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-002.5 · el técnico A figura de nuevo": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				869
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-002.5 · Status 200": true,
+					"FLU-002.5 · el técnico A figura de nuevo": true
+				}
+			]
+		},
+		{
+			"id": "c93eecec-b194-43e5-9b80-1263498b1e52",
+			"name": "ADM-005 · Admin intenta aceptar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/aceptar",
+			"time": 412,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-005 aceptar · Status 403": true,
+				"ADM-005 aceptar · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 aceptar · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 aceptar · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				412
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-005 aceptar · Status 403": true,
+					"ADM-005 aceptar · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "64ba3fd1-4bb5-4224-aed5-a19545956047",
+			"name": "ADM-005 · Admin intenta iniciar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/iniciar",
+			"time": 423,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-005 iniciar · Status 403": true,
+				"ADM-005 iniciar · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 iniciar · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 iniciar · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				423
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-005 iniciar · Status 403": true,
+					"ADM-005 iniciar · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "d11d3952-6dde-4784-a92e-28b42a3c5c2f",
+			"name": "ADM-005 · Admin intenta completar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/293e46ed-11ec-4ada-ad18-03737b256867/completar",
+			"time": 411,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-005 completar · Status 403": true,
+				"ADM-005 completar · type /problems/forbidden": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 completar · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-005 completar · type /problems/forbidden": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				411
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-005 completar · Status 403": true,
+					"ADM-005 completar · type /problems/forbidden": true
+				}
+			]
+		},
+		{
+			"id": "af308e04-07dc-44ae-8bb1-8843ff94c595",
+			"name": "PREP · Cliente A crea una solicitud para el técnico A",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1727,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP req4 · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP req4 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1727
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP req4 · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "60e816aa-7c96-4093-9bca-6a6bd06fc946",
+			"name": "FLU-003.1 · El técnico rechaza la oferta",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/rechazar",
+			"time": 1739,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-003.1 · Status 200": true,
+				"FLU-003.1 · status REJECTED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.1 · status REJECTED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1739
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-003.1 · Status 200": true,
+					"FLU-003.1 · status REJECTED": true
+				}
+			]
+		},
+		{
+			"id": "868e8564-a8bc-4b7d-b563-ff553468b61a",
+			"name": "FLU-003.2 · Reintento del rechazo",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/rechazar",
+			"time": 1367,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-003.2 · Status 200": true,
+				"FLU-003.2 · sigue REJECTED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.2 · sigue REJECTED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1367
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-003.2 · Status 200": true,
+					"FLU-003.2 · sigue REJECTED": true
+				}
+			]
+		},
+		{
+			"id": "e946b677-f42e-4e1f-b259-5b35f36d2705",
+			"name": "FLU-003.3 · La solicitud vuelve a PENDING sin técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f",
+			"time": 763,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-003.3 · Status 200": true,
+				"FLU-003.3 · PENDING y technicianId null": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.3 · PENDING y technicianId null": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				763
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-003.3 · Status 200": true,
+					"FLU-003.3 · PENDING y technicianId null": true
+				}
+			]
+		},
+		{
+			"id": "39dbe457-fb20-4af2-9795-fc74d35e0d95",
+			"name": "FLU-003.4 · El técnico que rechazó ya no ve la oferta",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 751,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-003.4 · Status 200": true,
+				"FLU-003.4 · la solicitud no figura en sus ofertas": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.4 · la solicitud no figura en sus ofertas": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				751
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-003.4 · Status 200": true,
+					"FLU-003.4 · la solicitud no figura en sus ofertas": true
+				}
+			]
+		},
+		{
+			"id": "ba0a8591-2131-4287-815f-ce02b0398c9d",
+			"name": "FLU-003.5 · Búsqueda con requestId: el técnico que rechazó queda excluido",
+			"url": "https://urbanfix-api-test.onrender.com/api/tecnicos?category=ELECTRICITY&neighborhoodId=931f726a-9bd1-461d-a545-bad233af8e60&requestId=02e65c61-9377-4f03-8692-d9b19994d23f",
+			"time": 991,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-003.5 · Status 200": true,
+				"FLU-003.5 · no aparece el técnico A y sí el B": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.5 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-003.5 · no aparece el técnico A y sí el B": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				991
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-003.5 · Status 200": true,
+					"FLU-003.5 · no aparece el técnico A y sí el B": true
+				}
+			]
+		},
+		{
+			"id": "4f084dca-d17f-4857-9e56-a1fe3741904a",
+			"name": "FLU-004 · Elegir de nuevo al técnico que rechazó",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/ofertas",
+			"time": 1726,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-004 · Status 409": true,
+				"FLU-004 · type /problems/technician-excluded": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-004 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-004 · type /problems/technician-excluded": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1726
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-004 · Status 409": true,
+					"FLU-004 · type /problems/technician-excluded": true
+				}
+			]
+		},
+		{
+			"id": "13db37f9-150c-45c8-84b7-3d1902f68840",
+			"name": "FLU-005.1 · Reofertar a otro técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/ofertas",
+			"time": 1853,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-005.1 · Status 201": true,
+				"FLU-005.1 · oferta PENDING al técnico B, vence a las 24 h": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-005.1 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-005.1 · oferta PENDING al técnico B, vence a las 24 h": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1853
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-005.1 · Status 201": true,
+					"FLU-005.1 · oferta PENDING al técnico B, vence a las 24 h": true
+				}
+			]
+		},
+		{
+			"id": "854ed3e2-e25a-4f59-80ee-cdf3d82c7188",
+			"name": "FLU-005.2 · Segunda oferta mientras hay una vigente",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/ofertas",
+			"time": 1485,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-005.2 · Status 409": true,
+				"FLU-005.2 · type /problems/active-offer-exists": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-005.2 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-005.2 · type /problems/active-offer-exists": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1485
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-005.2 · Status 409": true,
+					"FLU-005.2 · type /problems/active-offer-exists": true
+				}
+			]
+		},
+		{
+			"id": "d6940feb-319c-419b-9801-12c9cdecbb3e",
+			"name": "PREP · Cliente A crea otra solicitud para el técnico B",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1725,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP req5 · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP req5 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1725
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP req5 · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "b9514aa9-bfa6-43d5-ab63-11f7ed492fe1",
+			"name": "FLU-006.1 · El técnico B (con dos ofertas) acepta una",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/ee34e8ff-ee53-40e6-9411-6d76c2e296b9/aceptar",
+			"time": 2085,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-006.1 · Status 200": true,
+				"FLU-006.1 · ACCEPTED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.1 · ACCEPTED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2085
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-006.1 · Status 200": true,
+					"FLU-006.1 · ACCEPTED": true
+				}
+			]
+		},
+		{
+			"id": "04166c18-ce13-4067-befe-0d483988c0ba",
+			"name": "FLU-006.2 · La otra oferta del técnico B fue liberada",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 767,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-006.2 · Status 200": true,
+				"FLU-006.2 · la solicitud de la oferta liberada ya no figura en sus ofertas": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.2 · la solicitud de la oferta liberada ya no figura en sus ofertas": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				767
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-006.2 · Status 200": true,
+					"FLU-006.2 · la solicitud de la oferta liberada ya no figura en sus ofertas": true
+				}
+			]
+		},
+		{
+			"id": "6d09a5f4-bf9f-4717-9125-47870fb8b7db",
+			"name": "FLU-006.3 · Aceptar la oferta liberada",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f/aceptar",
+			"time": 1365,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-006.3 · Status 409": true,
+				"FLU-006.3 · type offer-not-available (inferencia del Contrato bloque 14; si es technician-unavailable, registrarlo y consultar a Backend)": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.3 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.3 · type offer-not-available (inferencia del Contrato bloque 14; si es technician-unavailable, registrarlo y consultar a Backend)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1365
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-006.3 · Status 409": true,
+					"FLU-006.3 · type offer-not-available (inferencia del Contrato bloque 14; si es technician-unavailable, registrarlo y consultar a Backend)": true
+				}
+			]
+		},
+		{
+			"id": "44d6a044-7427-442f-b2b2-8b611082956c",
+			"name": "FLU-006.4 · La solicitud liberada sigue PENDING y sin técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/02e65c61-9377-4f03-8692-d9b19994d23f",
+			"time": 1469,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-006.4 · Status 200": true,
+				"FLU-006.4 · PENDING y technicianId null": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.4 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-006.4 · PENDING y technicianId null": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1469
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-006.4 · Status 200": true,
+					"FLU-006.4 · PENDING y technicianId null": true
+				}
+			]
+		},
+		{
+			"id": "19b52f04-663e-4cfb-af9e-889a71d2bfeb",
+			"name": "PREP · Técnico B inicia su trabajo",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/ee34e8ff-ee53-40e6-9411-6d76c2e296b9/iniciar",
+			"time": 1430,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1430
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "e72ced1a-1078-4e8d-a449-806bd4e1c93b",
+			"name": "PREP · Técnico B completa su trabajo",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/ee34e8ff-ee53-40e6-9411-6d76c2e296b9/completar",
+			"time": 1614,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1614
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "4294ddaf-2012-4e69-90df-be25db10520e",
+			"name": "PREP · Cliente A crea una solicitud (para cancelar)",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1672,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP req2 · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP req2 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1672
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP req2 · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "3e994b08-ba35-4612-980b-561b7aba5bc8",
+			"name": "FLU-010.1 · Cliente cancela una solicitud PENDING",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/bb914eba-43de-45bc-be75-9b629e1954ba/cancelar",
+			"time": 2153,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-010.1 · Status 200": true,
+				"FLU-010.1 · CANCELLED, cancelledAt y cancelledById del Cliente": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.1 · CANCELLED, cancelledAt y cancelledById del Cliente": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2153
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-010.1 · Status 200": true,
+					"FLU-010.1 · CANCELLED, cancelledAt y cancelledById del Cliente": true
+				}
+			]
+		},
+		{
+			"id": "6dabc310-4543-43f6-aac2-995a1f64f9b7",
+			"name": "FLU-010.2 · Reintento de cancelación",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/bb914eba-43de-45bc-be75-9b629e1954ba/cancelar",
+			"time": 1089,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-010.2 · Status 200": true,
+				"FLU-010.2 · misma cancelación original": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.2 · misma cancelación original": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1089
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-010.2 · Status 200": true,
+					"FLU-010.2 · misma cancelación original": true
+				}
+			]
+		},
+		{
+			"id": "a7b4ca41-3334-40c0-8903-7da6f091ea16",
+			"name": "FLU-010.3 · El técnico destinatario ya no ve la solicitud cancelada",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 748,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"FLU-010.3 · Status 200": true,
+				"FLU-010.3 · no figura en sus ofertas": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"FLU-010.3 · no figura en sus ofertas": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				748
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"FLU-010.3 · Status 200": true,
+					"FLU-010.3 · no figura en sus ofertas": true
+				}
+			]
+		},
+		{
+			"id": "e2ad04da-f4d6-4b8f-a391-9e87ae08974c",
+			"name": "EST-001 · Aceptar una solicitud CANCELADA",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/bb914eba-43de-45bc-be75-9b629e1954ba/aceptar",
+			"time": 1321,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"EST-001 · Status 409": true,
+				"EST-001 · type offer-not-available o invalid-state (ambos válidos, confirmado por Backend 19/12/2026)": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-001 · Status 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-001 · type offer-not-available o invalid-state (ambos válidos, confirmado por Backend 19/12/2026)": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1321
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"EST-001 · Status 409": true,
+					"EST-001 · type offer-not-available o invalid-state (ambos válidos, confirmado por Backend 19/12/2026)": true
+				}
+			]
+		},
+		{
+			"id": "3f32a87a-5e11-4f90-9316-5f05a43786a7",
+			"name": "EST-001 · Verificación: sigue CANCELLED",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/bb914eba-43de-45bc-be75-9b629e1954ba",
+			"time": 1431,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"EST-001 verif. · Status 200": true,
+				"EST-001 verif. · CANCELLED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-001 verif. · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"EST-001 verif. · CANCELLED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1431
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"EST-001 verif. · Status 200": true,
+					"EST-001 verif. · CANCELLED": true
+				}
+			]
+		},
+		{
+			"id": "a3dfb41d-ed0e-4cd1-b794-67881351cc57",
+			"name": "PREP · Cliente A crea una solicitud (para que la cancele el Admin)",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1648,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP req3 · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP req3 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1648
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP req3 · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "977be5bd-c854-4c54-932e-e2960e2efe9a",
+			"name": "ADM-003 · Admin cancela una solicitud PENDING",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/01055039-7280-4ec2-b1c6-842ebb793db8/cancelar",
+			"time": 2445,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-003 · Status 200": true,
+				"ADM-003 · CANCELLED con cancelledById = id del Admin": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-003 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-003 · CANCELLED con cancelledById = id del Admin": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2445
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-003 · Status 200": true,
+					"ADM-003 · CANCELLED con cancelledById = id del Admin": true
+				}
+			]
+		},
+		{
+			"id": "db0aab8f-0e6b-4b78-9e44-24ddb5991aba",
+			"name": "ADM-004 · El Cliente ve el cambio",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/01055039-7280-4ec2-b1c6-842ebb793db8",
+			"time": 739,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-004 · Status 200": true,
+				"ADM-004 · CANCELLED con cancelledAt": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-004 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-004 · CANCELLED con cancelledAt": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				739
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-004 · Status 200": true,
+					"ADM-004 · CANCELLED con cancelledAt": true
+				}
+			]
+		},
+		{
+			"id": "b28312a3-522a-4693-b6db-1aceae09462f",
+			"name": "ADM-007.0 · Control: el Cliente S opera antes de ser suspendido",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 1331,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-007.0 · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.0 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1331
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-007.0 · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "cefd4217-ef73-4106-8eb6-682efa737194",
+			"name": "ADM-007.1 · Admin suspende la cuenta del Cliente S",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios/3196be19-56e5-4f08-8b3c-b875c929c81c/suspender",
+			"time": 2120,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-007.1 · Status 200": true,
+				"ADM-007.1 · CLIENT SUSPENDED": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.1 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.1 · CLIENT SUSPENDED": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				2120
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-007.1 · Status 200": true,
+					"ADM-007.1 · CLIENT SUSPENDED": true
+				}
+			]
+		},
+		{
+			"id": "3620f0cb-62b5-4cbd-9fad-7af006ede5d7",
+			"name": "ACC-008 · Cuenta suspendida con JWT todavía vigente",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/mias",
+			"time": 399,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ACC-008 · Status 403": true,
+				"ACC-008 · type /problems/account-suspended": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-008 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ACC-008 · type /problems/account-suspended": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				399
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ACC-008 · Status 403": true,
+					"ACC-008 · type /problems/account-suspended": true
+				}
+			]
+		},
+		{
+			"id": "8421e3d5-7d50-4ddf-8acc-cf33ed6a64db",
+			"name": "LOG-013 · Login con cuenta suspendida (credenciales correctas)",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 839,
+			"responseCode": {
+				"code": 403,
+				"name": "Forbidden"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"LOG-013 · Status 403": true,
+				"LOG-013 · type /problems/account-suspended": true,
+				"LOG-013 · sin accessToken": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-013 · Status 403": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-013 · type /problems/account-suspended": {
+					"pass": 1,
+					"fail": 0
+				},
+				"LOG-013 · sin accessToken": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				839
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"LOG-013 · Status 403": true,
+					"LOG-013 · type /problems/account-suspended": true,
+					"LOG-013 · sin accessToken": true
+				}
+			]
+		},
+		{
+			"id": "ca993c3c-cb16-4da7-8259-a2f94894ed6d",
+			"name": "ADM-007.2 · Admin reactiva la cuenta",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios/3196be19-56e5-4f08-8b3c-b875c929c81c/reactivar",
+			"time": 1203,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-007.2 · Status 200": true,
+				"ADM-007.2 · ACTIVE": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.2 · ACTIVE": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1203
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-007.2 · Status 200": true,
+					"ADM-007.2 · ACTIVE": true
+				}
+			]
+		},
+		{
+			"id": "3d6a945a-944d-4f7a-b1b6-24249b375cb5",
+			"name": "ADM-007.3 · La cuenta reactivada inicia sesión",
+			"url": "https://urbanfix-api-test.onrender.com/api/auth/login",
+			"time": 958,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"ADM-007.3 · Status 200": true,
+				"ADM-007.3 · devuelve accessToken": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.3 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"ADM-007.3 · devuelve accessToken": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				958
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"ADM-007.3 · Status 200": true,
+					"ADM-007.3 · devuelve accessToken": true
+				}
+			]
+		},
+		{
+			"id": "629ad831-45a0-4240-9b91-c34e294981ba",
+			"name": "HRD-001.1 · UUID mal formado en la ruta",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/abc",
+			"time": 406,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"HRD-001.1 · Status 400": true,
+				"HRD-001.1 · type /problems/validation-error": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.1 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.1 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				406
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"HRD-001.1 · Status 400": true,
+					"HRD-001.1 · type /problems/validation-error": true
+				}
+			]
+		},
+		{
+			"id": "5b476797-5916-4920-b6f2-3b231691cbb3",
+			"name": "HRD-001.2 · UUID válido que no existe",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/00000000-0000-4000-8000-0000000000ff",
+			"time": 992,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"HRD-001.2 · Status 404": true,
+				"HRD-001.2 · type /problems/not-found": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.2 · Status 404": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.2 · type /problems/not-found": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				992
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"HRD-001.2 · Status 404": true,
+					"HRD-001.2 · type /problems/not-found": true
+				}
+			]
+		},
+		{
+			"id": "60eba791-b8b9-4a17-bf49-0c86b1b8498c",
+			"name": "HRD-001.3 · UUID mal formado en una operación del técnico",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/abc/aceptar",
+			"time": 402,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"HRD-001.3 · Status 400": true,
+				"HRD-001.3 · type /problems/validation-error": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.3 · Status 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-001.3 · type /problems/validation-error": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				402
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"HRD-001.3 · Status 400": true,
+					"HRD-001.3 · type /problems/validation-error": true
+				}
+			]
+		},
+		{
+			"id": "809a7fae-32b3-4d99-b878-774a49f65c06",
+			"name": "HRD-002.1 · Descripción con caracteres especiales",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes",
+			"time": 1652,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"HRD-002.1 · Status 201": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-002.1 · Status 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1652
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"HRD-002.1 · Status 201": true
+				}
+			]
+		},
+		{
+			"id": "d58fb8b8-01ac-4d9b-9a90-b22bb47247ae",
+			"name": "HRD-002.2 · El texto se devuelve sin alterar",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/aa43686e-4b9e-4019-bd70-18cfeffa9f70",
+			"time": 739,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"HRD-002.2 · Status 200": true,
+				"HRD-002.2 · description idéntica a la enviada": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-002.2 · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"HRD-002.2 · description idéntica a la enviada": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				739
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"HRD-002.2 · Status 200": true,
+					"HRD-002.2 · description idéntica a la enviada": true
+				}
+			]
+		},
+		{
+			"id": "71cc4505-8187-41b8-bddb-518b70853a0a",
+			"name": "PREP · Cancelar la solicitud de HRD-002",
+			"url": "https://urbanfix-api-test.onrender.com/api/solicitudes/aa43686e-4b9e-4019-bd70-18cfeffa9f70/cancelar",
+			"time": 1462,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"PREP · Status 200": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PREP · Status 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				1462
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"PREP · Status 200": true
+				}
+			]
+		},
+		{
+			"id": "298ffd57-c9b8-4a47-8da8-bbe30b0ea92e",
+			"name": "REG · Ninguna cuenta de los casos negativos fue creada",
+			"url": "https://urbanfix-api-test.onrender.com/api/admin/usuarios",
+			"time": 648,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Transversal · no responde 500": true,
+				"Transversal · la respuesta no expone passwordHash": true,
+				"REG verif. · Status 200": true,
+				"REG verif. · no existe ninguna cuenta qa.neg-* de esta corrida (REG-013, 015, 017, 018, 022, 023, 024, 054, 056)": true,
+				"REG verif. · el email duplicado de REG-002 no creó una segunda cuenta": true
+			},
+			"testPassFailCounts": {
+				"Transversal · no responde 500": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Transversal · la respuesta no expone passwordHash": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG verif. · Status 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG verif. · no existe ninguna cuenta qa.neg-* de esta corrida (REG-013, 015, 017, 018, 022, 023, 024, 054, 056)": {
+					"pass": 1,
+					"fail": 0
+				},
+				"REG verif. · el email duplicado de REG-002 no creó una segunda cuenta": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				648
+			],
+			"allTests": [
+				{
+					"Transversal · no responde 500": true,
+					"Transversal · la respuesta no expone passwordHash": true,
+					"REG verif. · Status 200": true,
+					"REG verif. · no existe ninguna cuenta qa.neg-* de esta corrida (REG-013, 015, 017, 018, 022, 023, 024, 054, 056)": true,
+					"REG verif. · el email duplicado de REG-002 no creó una segunda cuenta": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 128462,
+	"collection": {
+		"requests": [
+			{
+				"id": "85e42f64-a94d-42a8-bced-eaff50c08eba",
+				"method": "GET"
+			},
+			{
+				"id": "62d1a54b-0ffe-4db9-af9e-bf22d595c22a",
+				"method": "GET"
+			},
+			{
+				"id": "8d6b347d-96c0-4a8d-af8d-468d678f414c",
+				"method": "POST"
+			},
+			{
+				"id": "bb2f599d-4189-42de-84c2-723fd0224ac0",
+				"method": "POST"
+			},
+			{
+				"id": "2d66b071-2ae3-42d7-82d3-782fdbafaa49",
+				"method": "POST"
+			},
+			{
+				"id": "19a34257-d18d-40bc-acf2-085b9ed331b0",
+				"method": "POST"
+			},
+			{
+				"id": "fcd64dc8-f97d-46e9-8763-68fed5352a82",
+				"method": "POST"
+			},
+			{
+				"id": "9bacc2d2-93b4-491e-a2cb-d4ab3c19c4a3",
+				"method": "POST"
+			},
+			{
+				"id": "01a804c9-55a8-4767-9c6c-f2efe129bbca",
+				"method": "POST"
+			},
+			{
+				"id": "655a55d6-1f4a-411e-a909-77a4d21a28c3",
+				"method": "POST"
+			},
+			{
+				"id": "bdf13cff-53cb-4c94-9280-36fc0b0c872a",
+				"method": "POST"
+			},
+			{
+				"id": "39e5e6ab-917f-4608-8806-7f8149a8d3b9",
+				"method": "POST"
+			},
+			{
+				"id": "62131333-aafd-464a-a31b-b25f0f7cfcbb",
+				"method": "POST"
+			},
+			{
+				"id": "218751d2-cf58-4398-a04e-84554631a907",
+				"method": "POST"
+			},
+			{
+				"id": "403e6ade-eafd-40ed-ac32-de41698a1e73",
+				"method": "POST"
+			},
+			{
+				"id": "c2b4f527-683c-404b-ac04-2f8621841b26",
+				"method": "POST"
+			},
+			{
+				"id": "ff21a983-a2de-4d05-b8bf-c8315e029481",
+				"method": "POST"
+			},
+			{
+				"id": "d9c2b3d9-ac17-4aab-987d-480814271a22",
+				"method": "POST"
+			},
+			{
+				"id": "ad9bb160-981e-4694-883e-015d1563f6a3",
+				"method": "POST"
+			},
+			{
+				"id": "09db6dc6-723e-441f-8959-4a0853616467",
+				"method": "POST"
+			},
+			{
+				"id": "59ada1bc-4408-4c3e-8a8d-cdc64ab0075b",
+				"method": "POST"
+			},
+			{
+				"id": "ced435de-c05a-41be-910e-c9f53beb550f",
+				"method": "POST"
+			},
+			{
+				"id": "a6986f04-45fc-4136-9af0-8d6492716ad9",
+				"method": "POST"
+			},
+			{
+				"id": "f6a41dd0-f74b-4cb2-bc92-d2c8862b838f",
+				"method": "POST"
+			},
+			{
+				"id": "129f59e0-61e3-46e5-9a13-c87d872d0313",
+				"method": "POST"
+			},
+			{
+				"id": "f754dc88-ddf5-4edd-aca8-42790b942dad",
+				"method": "GET"
+			},
+			{
+				"id": "b829c855-d0aa-46e9-9543-4a54d541c7b3",
+				"method": "GET"
+			},
+			{
+				"id": "c0d5757f-3f28-40d2-b398-ead0aea4b347",
+				"method": "GET"
+			},
+			{
+				"id": "52b40f0e-5acb-4f96-b523-51dc215a03f7",
+				"method": "GET"
+			},
+			{
+				"id": "fe75493b-0210-4491-8a44-5f7d41f0146b",
+				"method": "GET"
+			},
+			{
+				"id": "0ece7cca-2819-4d20-8fae-1ff2addb814a",
+				"method": "GET"
+			},
+			{
+				"id": "eaa02fb7-de23-4a67-9e12-159dbe239ddb",
+				"method": "GET"
+			},
+			{
+				"id": "6f3fe2ff-68ea-4efe-af6e-89b8fa39b543",
+				"method": "GET"
+			},
+			{
+				"id": "4ec748cf-d42d-48a1-a783-352d8ac63b8e",
+				"method": "PATCH"
+			},
+			{
+				"id": "168aac58-7829-41f4-82d8-deba0a655238",
+				"method": "PATCH"
+			},
+			{
+				"id": "968c0703-e94e-4a70-bae4-ea57a1530f7f",
+				"method": "PATCH"
+			},
+			{
+				"id": "ab1a16af-3733-436a-bac3-d9aad1ea2840",
+				"method": "POST"
+			},
+			{
+				"id": "e8286665-c5ed-401c-89e5-010ed65fee19",
+				"method": "GET"
+			},
+			{
+				"id": "2c0ade33-4b02-4de3-9ac6-293de4624e71",
+				"method": "GET"
+			},
+			{
+				"id": "d252d1ac-25ee-42ab-bcde-e1d8e95bb7a4",
+				"method": "POST"
+			},
+			{
+				"id": "5cdc1b83-c267-47af-937f-1229c5070078",
+				"method": "POST"
+			},
+			{
+				"id": "21b6cae5-9af4-4e59-9783-c73578c9437a",
+				"method": "POST"
+			},
+			{
+				"id": "08cbc80d-706f-4e59-9660-0c4a819e86f9",
+				"method": "POST"
+			},
+			{
+				"id": "42cc7a00-b25b-4da2-894c-0b0122df2a6b",
+				"method": "POST"
+			},
+			{
+				"id": "b31efb77-70e3-41d9-8746-8005aeda5fc4",
+				"method": "POST"
+			},
+			{
+				"id": "fb7d60d5-3a58-43bc-8732-aa81a9acf7f9",
+				"method": "POST"
+			},
+			{
+				"id": "82fe965f-f357-4bd5-87c8-eb6e618cf74e",
+				"method": "POST"
+			},
+			{
+				"id": "a466f5d3-2d16-4da5-941c-0a60756db119",
+				"method": "GET"
+			},
+			{
+				"id": "288d7b84-8523-459e-b16e-5a1e7f4bff0b",
+				"method": "GET"
+			},
+			{
+				"id": "f61b0203-7e25-48c5-b894-1ba5c9eb5a12",
+				"method": "GET"
+			},
+			{
+				"id": "5c4883eb-247a-43bf-b5ec-03d471d209a8",
+				"method": "GET"
+			},
+			{
+				"id": "f8a8dee1-3d85-4031-b9ca-64cca2e072b7",
+				"method": "GET"
+			},
+			{
+				"id": "2142691a-0e8d-4b1b-987b-19f3ba8dca0d",
+				"method": "GET"
+			},
+			{
+				"id": "f2d100fd-8aed-4d32-ab22-b4e810b47ef1",
+				"method": "GET"
+			},
+			{
+				"id": "e30337d2-19b9-40e5-9ce0-484589cdc956",
+				"method": "PATCH"
+			},
+			{
+				"id": "21b9f619-3175-450b-b83c-60c4496fb691",
+				"method": "GET"
+			},
+			{
+				"id": "dd43f1fb-eb67-4ac7-9fa1-7a59f3171e48",
+				"method": "GET"
+			},
+			{
+				"id": "8c28bf6a-2581-4e96-89b9-1a4ae4201548",
+				"method": "GET"
+			},
+			{
+				"id": "e534147d-2c61-46a7-80fc-3538b39ea604",
+				"method": "PATCH"
+			},
+			{
+				"id": "b5178efa-336c-45e9-8d4c-a3e571251c69",
+				"method": "PATCH"
+			},
+			{
+				"id": "d5ad052b-b397-495a-ac21-ad4213453dc5",
+				"method": "GET"
+			},
+			{
+				"id": "d45bbf7e-58a0-4af5-a214-796f61d9ad64",
+				"method": "GET"
+			},
+			{
+				"id": "a5e02559-a3b3-4c8d-b664-b7373f2eeb6d",
+				"method": "GET"
+			},
+			{
+				"id": "c8defa41-d755-4cae-a0df-b836cab4fa7a",
+				"method": "GET"
+			},
+			{
+				"id": "57195461-9d7d-4a0f-9138-aa2edc2bc7b5",
+				"method": "GET"
+			},
+			{
+				"id": "5169a4c6-ef6c-4c31-82a0-a92c944a7a36",
+				"method": "GET"
+			},
+			{
+				"id": "dee15c46-960c-4d2d-82e1-62dbc48fde93",
+				"method": "GET"
+			},
+			{
+				"id": "b3c9a4e4-19b3-4938-a84f-733d64716d4f",
+				"method": "PATCH"
+			},
+			{
+				"id": "81a95533-58d0-4f5d-9b03-3add1c6b0860",
+				"method": "PATCH"
+			},
+			{
+				"id": "d37fded4-cb36-4ceb-baea-97b3de3b304f",
+				"method": "PATCH"
+			},
+			{
+				"id": "0e4fe57d-8b2d-412a-86a7-7828504ac72e",
+				"method": "PATCH"
+			},
+			{
+				"id": "bc46675b-2c59-48b4-b8cc-10d25f331f83",
+				"method": "PATCH"
+			},
+			{
+				"id": "9d884858-e60c-41ff-a9a4-15b65df486ac",
+				"method": "PATCH"
+			},
+			{
+				"id": "a6d80db4-38c1-42b5-8656-8ba3287c793d",
+				"method": "GET"
+			},
+			{
+				"id": "c876073d-67fb-47c2-ae4b-0b5a76d990ee",
+				"method": "GET"
+			},
+			{
+				"id": "7c96373d-e09c-4b83-92f0-c832b08fafa7",
+				"method": "GET"
+			},
+			{
+				"id": "48333ab2-b43b-4d88-8c5f-61a2835d7321",
+				"method": "GET"
+			},
+			{
+				"id": "c93eecec-b194-43e5-9b80-1263498b1e52",
+				"method": "PATCH"
+			},
+			{
+				"id": "64ba3fd1-4bb5-4224-aed5-a19545956047",
+				"method": "PATCH"
+			},
+			{
+				"id": "d11d3952-6dde-4784-a92e-28b42a3c5c2f",
+				"method": "PATCH"
+			},
+			{
+				"id": "af308e04-07dc-44ae-8bb1-8843ff94c595",
+				"method": "POST"
+			},
+			{
+				"id": "60e816aa-7c96-4093-9bca-6a6bd06fc946",
+				"method": "PATCH"
+			},
+			{
+				"id": "868e8564-a8bc-4b7d-b563-ff553468b61a",
+				"method": "PATCH"
+			},
+			{
+				"id": "e946b677-f42e-4e1f-b259-5b35f36d2705",
+				"method": "GET"
+			},
+			{
+				"id": "39dbe457-fb20-4af2-9795-fc74d35e0d95",
+				"method": "GET"
+			},
+			{
+				"id": "ba0a8591-2131-4287-815f-ce02b0398c9d",
+				"method": "GET"
+			},
+			{
+				"id": "4f084dca-d17f-4857-9e56-a1fe3741904a",
+				"method": "POST"
+			},
+			{
+				"id": "13db37f9-150c-45c8-84b7-3d1902f68840",
+				"method": "POST"
+			},
+			{
+				"id": "854ed3e2-e25a-4f59-80ee-cdf3d82c7188",
+				"method": "POST"
+			},
+			{
+				"id": "d6940feb-319c-419b-9801-12c9cdecbb3e",
+				"method": "POST"
+			},
+			{
+				"id": "b9514aa9-bfa6-43d5-ab63-11f7ed492fe1",
+				"method": "PATCH"
+			},
+			{
+				"id": "04166c18-ce13-4067-befe-0d483988c0ba",
+				"method": "GET"
+			},
+			{
+				"id": "6d09a5f4-bf9f-4717-9125-47870fb8b7db",
+				"method": "PATCH"
+			},
+			{
+				"id": "44d6a044-7427-442f-b2b2-8b611082956c",
+				"method": "GET"
+			},
+			{
+				"id": "19b52f04-663e-4cfb-af9e-889a71d2bfeb",
+				"method": "PATCH"
+			},
+			{
+				"id": "e72ced1a-1078-4e8d-a449-806bd4e1c93b",
+				"method": "PATCH"
+			},
+			{
+				"id": "4294ddaf-2012-4e69-90df-be25db10520e",
+				"method": "POST"
+			},
+			{
+				"id": "3e994b08-ba35-4612-980b-561b7aba5bc8",
+				"method": "PATCH"
+			},
+			{
+				"id": "6dabc310-4543-43f6-aac2-995a1f64f9b7",
+				"method": "PATCH"
+			},
+			{
+				"id": "a7b4ca41-3334-40c0-8903-7da6f091ea16",
+				"method": "GET"
+			},
+			{
+				"id": "e2ad04da-f4d6-4b8f-a391-9e87ae08974c",
+				"method": "PATCH"
+			},
+			{
+				"id": "3f32a87a-5e11-4f90-9316-5f05a43786a7",
+				"method": "GET"
+			},
+			{
+				"id": "a3dfb41d-ed0e-4cd1-b794-67881351cc57",
+				"method": "POST"
+			},
+			{
+				"id": "977be5bd-c854-4c54-932e-e2960e2efe9a",
+				"method": "PATCH"
+			},
+			{
+				"id": "db0aab8f-0e6b-4b78-9e44-24ddb5991aba",
+				"method": "GET"
+			},
+			{
+				"id": "b28312a3-522a-4693-b6db-1aceae09462f",
+				"method": "GET"
+			},
+			{
+				"id": "cefd4217-ef73-4106-8eb6-682efa737194",
+				"method": "PATCH"
+			},
+			{
+				"id": "3620f0cb-62b5-4cbd-9fad-7af006ede5d7",
+				"method": "GET"
+			},
+			{
+				"id": "8421e3d5-7d50-4ddf-8acc-cf33ed6a64db",
+				"method": "POST"
+			},
+			{
+				"id": "ca993c3c-cb16-4da7-8259-a2f94894ed6d",
+				"method": "PATCH"
+			},
+			{
+				"id": "3d6a945a-944d-4f7a-b1b6-24249b375cb5",
+				"method": "POST"
+			},
+			{
+				"id": "629ad831-45a0-4240-9b91-c34e294981ba",
+				"method": "GET"
+			},
+			{
+				"id": "5b476797-5916-4920-b6f2-3b231691cbb3",
+				"method": "GET"
+			},
+			{
+				"id": "60eba791-b8b9-4a17-bf49-0c86b1b8498c",
+				"method": "PATCH"
+			},
+			{
+				"id": "809a7fae-32b3-4d99-b878-774a49f65c06",
+				"method": "POST"
+			},
+			{
+				"id": "d58fb8b8-01ac-4d9b-9a90-b22bb47247ae",
+				"method": "GET"
+			},
+			{
+				"id": "71cc4505-8187-41b8-bddb-518b70853a0a",
+				"method": "PATCH"
+			},
+			{
+				"id": "298ffd57-c9b8-4a47-8da8-bbe30b0ea92e",
+				"method": "GET"
+			}
+		]
+	}
+}

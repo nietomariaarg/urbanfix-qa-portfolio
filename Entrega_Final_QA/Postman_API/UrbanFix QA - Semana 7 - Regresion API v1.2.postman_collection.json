@@ -1,0 +1,5667 @@
+{
+  "info": {
+    "name": "UrbanFix QA - Semana 7 (Regresión API) v1.2",
+    "description": "Regresión de API de UrbanFix (Contrato v2). Ejecutar la colección completa con el Collection Runner, en orden y sin saltear requests.\n\nAntes de correr: (1) BASE_URL apunta al servidor sin /api; (2) completar ADMIN_EMAIL y ADMIN_PASSWORD (Current value). La colección crea sus propias cuentas en cada corrida (emails con identificador único), por eso se puede repetir sin choques de email.\n\nCada request lleva el ID del caso del plan de pruebas en su nombre. Los casos de interfaz, concurrencia, token vencido y oferta vencida se hacen a mano.\n\nv1.1: cuando falla una verificación de type, el mensaje del error muestra el type y el detail que devolvió el servidor. Los nombres de los requests y de las verificaciones no cambiaron.\n\nv1.2: EST-001 acepta offer-not-available o invalid-state (ambos válidos, confirmado por Backend el 19/12/2026). Sin otros cambios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 · Preparación y catálogos",
+      "item": [
+        {
+          "name": "CAT-001 · Consultar especialidades sin token",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Inicio de corrida: genera un identificador único y limpia el estado de la corrida anterior.",
+                  "const run = Date.now().toString();",
+                  "const v = (k, x) => pm.collectionVariables.set(k, x);",
+                  "v('runId', run);",
+                  "v('emailClientA', 'qa.clienta.' + run + '@test.com');",
+                  "v('emailClientB', 'qa.clientb.' + run + '@test.com');",
+                  "v('emailClientS', 'qa.clients.' + run + '@test.com');",
+                  "v('emailTechA', 'qa.techa.' + run + '@test.com');",
+                  "v('emailTechB', 'qa.techb.' + run + '@test.com');",
+                  "['tokClientA','tokClientB','tokClientS','tokTechA','tokTechB','tokAdmin','adminId','clientAId','clientBId','clientSId',",
+                  " 'techAId','techBId','barrioId','req1','req2','req3','req4','req5','reqB','reqSpecial','acceptedAt1','updatedAt1'].forEach(k => v(k, ''));",
+                  "v('desc501', 'x'.repeat(501));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"CAT-001 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CAT-001 · 5 especialidades con category, name y licenseRequired\", () => { pm.expect(j).to.be.an(\"array\").with.lengthOf(5); j.forEach(e => pm.expect(e).to.have.all.keys(\"category\",\"name\",\"licenseRequired\")); });",
+                  "pm.test(\"CAT-001 · licenseRequired true solo en ELECTRICITY y GAS\", () => pm.expect(j.filter(e => e.licenseRequired).map(e => e.category).sort()).to.eql([\"ELECTRICITY\",\"GAS\"]));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/especialidades",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "especialidades"
+              ]
+            },
+            "description": "Puede tardar hasta ~1 min si el servidor estaba dormido. No hay que reintentar.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "CAT-002 · Consultar barrios sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"CAT-002 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CAT-002 · 48 barrios con id y name, sin repetidos\", () => { pm.expect(j).to.be.an(\"array\").with.lengthOf(48); j.forEach(b => pm.expect(b).to.have.all.keys(\"id\",\"name\")); pm.expect(new Set(j.map(b => b.id)).size).to.eql(48); pm.expect(new Set(j.map(b => b.name)).size).to.eql(48); });",
+                  "const villa = (Array.isArray(j) ? j : []).find(b => b.name === \"Villa Riachuelo\") || (Array.isArray(j) ? j[0] : null);",
+                  "pm.collectionVariables.set(\"barrioId\", villa ? villa.id : \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/barrios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "barrios"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "LOG-004 · Login exitoso (Administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-004 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"LOG-004 · accessToken, Bearer, expiresIn 3600 y rol ADMIN\", () => { pm.expect(j.accessToken).to.be.a(\"string\").and.not.empty; pm.expect(j.tokenType).to.eql(\"Bearer\"); pm.expect(j.expiresIn).to.eql(3600); pm.expect(j.user.role).to.eql(\"ADMIN\"); pm.expect(j.user.technician).to.eql(null); });",
+                  "pm.collectionVariables.set(\"tokAdmin\", j.accessToken || \"\");",
+                  "pm.collectionVariables.set(\"adminId\", j.user ? j.user.id : \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Usa ADMIN_EMAIL y ADMIN_PASSWORD (cuenta A1 del documento de cuentas QA). Si falla, completá esas dos variables.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{ADMIN_EMAIL}}\",\n  \"password\": \"{{ADMIN_PASSWORD}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "CAT-001 reinicia el estado de la corrida y sirve de calentamiento del servidor (arranque en frío). Ejecutar siempre la colección completa desde acá."
+    },
+    {
+      "name": "02 · Registro de usuario (REG)",
+      "item": [
+        {
+          "name": "REG-001 · Registro exitoso (Cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-001 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"REG-001 · identidad del Cliente, sin password, hash, token ni phone\", () => { pm.expect(j.role).to.eql(\"CLIENT\"); pm.expect(j.accountStatus).to.eql(\"ACTIVE\"); pm.expect(j.technician).to.eql(null); pm.expect(j.lastLoginAt).to.eql(null); pm.expect(j.isTestUser).to.eql(false); pm.expect(j.id).to.be.a(\"string\"); pm.expect(j).to.not.have.any.keys(\"password\",\"passwordHash\",\"accessToken\",\"phone\"); });",
+                  "pm.collectionVariables.set(\"clientAId\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana Cliente QA\",\n  \"email\": \"{{emailClientA}}\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-002 · Email duplicado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-002 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"REG-002 · type /problems/email-already-registered\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/email-already-registered\"));",
+                  "pm.test(\"REG-002 · el detail no menciona el rol de la cuenta existente\", () => pm.expect(JSON.stringify(j)).to.not.match(/CLIENT|TECHNICIAN/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana Cliente QA\",\n  \"email\": \"{{emailClientA}}\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-007 · Registro exitoso (Técnico)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-007 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"REG-007 · Técnico con approvalStatus PENDING, sin token ni password\", () => { pm.expect(j.role).to.eql(\"TECHNICIAN\"); pm.expect(j.accountStatus).to.eql(\"ACTIVE\"); pm.expect(j.technician.approvalStatus).to.eql(\"PENDING\"); pm.expect(j.technician.id).to.be.a(\"string\"); pm.expect(j.lastLoginAt).to.eql(null); pm.expect(j).to.not.have.any.keys(\"password\",\"passwordHash\",\"accessToken\",\"phone\"); });",
+                  "pm.collectionVariables.set(\"techAId\", j.technician ? j.technician.id : \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pedro Técnico QA\",\n  \"email\": \"{{emailTechA}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"TECHNICIAN\",\n  \"phone\": \"{{phoneTech}}\",\n  \"specialties\": [\n    {\n      \"category\": \"ELECTRICITY\",\n      \"licenseNumber\": \"MAT-0001\"\n    }\n  ],\n  \"neighborhoodIds\": [\n    \"{{barrioId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-013 · Registro con rol Administrador (vía API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-013 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-013 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-013 · errors identifica role\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"role\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"qa.neg-reg013.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-015 · Contraseña de 7 caracteres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-015 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-015 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-015 · errors identifica password\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"password\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"qa.neg-reg015.{{runId}}@test.com\",\n  \"password\": \"Clave12\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-017 · Email con mayúsculas (vía API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-017 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-017 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-017 · errors identifica email\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"email\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"Qa.Neg-REG017.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-018 · Técnico de Gas sin matrícula",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-018 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-018 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-018 · errors identifica specialties[0].licenseNumber\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"specialties[0].licenseNumber\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pablo Técnico\",\n  \"email\": \"qa.neg-reg018.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"role\": \"TECHNICIAN\",\n  \"phone\": \"{{phoneTech}}\",\n  \"specialties\": [\n    {\n      \"category\": \"GAS\",\n      \"licenseNumber\": \"\"\n    }\n  ],\n  \"neighborhoodIds\": [\n    \"{{barrioId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-022 · Técnico sin barrios (vía API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-022 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-022 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-022 · errors identifica neighborhoodIds\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"neighborhoodIds\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sin Barrios\",\n  \"email\": \"qa.neg-reg022.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"role\": \"TECHNICIAN\",\n  \"phone\": \"{{phoneTech}}\",\n  \"specialties\": [\n    {\n      \"category\": \"PLUMBING\"\n    }\n  ],\n  \"neighborhoodIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-023 · Técnico sin teléfono (vía API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-023 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-023 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-023 · errors identifica phone\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"phone\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sin Tel Técnico\",\n  \"email\": \"qa.neg-reg023.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"role\": \"TECHNICIAN\",\n  \"specialties\": [\n    {\n      \"category\": \"PLUMBING\"\n    }\n  ],\n  \"neighborhoodIds\": [\n    \"{{barrioId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-024 · Cliente sin teléfono (vía API)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-024 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-024 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-024 · errors identifica phone\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"phone\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"qa.neg-reg024.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-054 · Teléfono móvil de 14 dígitos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-054 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-054 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-054 · errors identifica phone\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"phone\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"qa.neg-reg054.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"+54911640047001\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-056 · Teléfono fijo de 11 dígitos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-056 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-056 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"REG-056 · errors identifica phone\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"phone\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cliente QA\",\n  \"email\": \"qa.neg-reg056.{{runId}}@test.com\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"+54114321654\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "REG-064 · Registro con JSON mal formado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG-064 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"REG-064 · type /problems/invalid-json\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/invalid-json\"));",
+                  "pm.test(\"REG-064 · detail en español sobre JSON válido y sin errors\", () => { pm.expect(j.detail).to.include(\"JSON válido\"); pm.expect(j.errors).to.be.undefined; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Json Roto\" \"email\": \"qa.neg-reg064@test.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Registrar Cliente B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Cliente B · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"clientBId\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bruno Cliente QA\",\n  \"email\": \"{{emailClientB}}\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Registrar Cliente S (para suspensión)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Cliente S · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"clientSId\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sara Cliente QA\",\n  \"email\": \"{{emailClientS}}\",\n  \"password\": \"{{password}}\",\n  \"phone\": \"{{phone}}\",\n  \"role\": \"CLIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Registrar Técnico B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Técnico B · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"techBId\", j.technician ? j.technician.id : \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/register",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Berta Técnico QA\",\n  \"email\": \"{{emailTechB}}\",\n  \"password\": \"{{password}}\",\n  \"role\": \"TECHNICIAN\",\n  \"phone\": \"{{phoneTech}}\",\n  \"specialties\": [\n    {\n      \"category\": \"ELECTRICITY\",\n      \"licenseNumber\": \"MAT-0002\"\n    }\n  ],\n  \"neighborhoodIds\": [\n    \"{{barrioId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Inicio de sesión (LOG)",
+      "item": [
+        {
+          "name": "LOG-001 · Login exitoso (Cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-001 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"LOG-001 · accessToken, Bearer, expiresIn 3600, rol CLIENT y lastLoginAt null en el primer login\", () => { pm.expect(j.accessToken).to.be.a(\"string\").and.not.empty; pm.expect(j.tokenType).to.eql(\"Bearer\"); pm.expect(j.expiresIn).to.eql(3600); pm.expect(j.user.role).to.eql(\"CLIENT\"); pm.expect(j.user.technician).to.eql(null); pm.expect(j.user.lastLoginAt).to.eql(null); pm.expect(j.user.isTestUser).to.eql(false); });",
+                  "pm.collectionVariables.set(\"tokClientA\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientA}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOG-005 · Contraseña incorrecta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-005 · Status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"LOG-005 · type /problems/invalid-credentials\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/invalid-credentials\"));",
+                  "pm.test(\"Header WWW-Authenticate: Bearer realm=urbanfix\", () => pm.expect(pm.response.headers.get(\"WWW-Authenticate\") || \"\").to.include('Bearer realm=\"urbanfix\"'));",
+                  "pm.test(\"LOG-005 · sin accessToken\", () => pm.expect(j.accessToken).to.be.undefined);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientA}}\",\n  \"password\": \"Clave9898\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOG-003 · Login de Técnico pendiente de aprobación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-003 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"LOG-003 · rol TECHNICIAN con approvalStatus PENDING\", () => { pm.expect(j.user.role).to.eql(\"TECHNICIAN\"); pm.expect(j.user.technician.approvalStatus).to.eql(\"PENDING\"); pm.expect(j.accessToken).to.be.a(\"string\").and.not.empty; });",
+                  "pm.collectionVariables.set(\"tokTechA\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Debe ejecutarse antes de la aprobación (carpeta 05).",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailTechA}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Login Cliente B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Cliente B · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tokClientB\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientB}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Login Cliente S",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Cliente S · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tokClientS\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientS}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Login Técnico B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Técnico B · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tokTechB\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailTechB}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Control de acceso por rol (ACC)",
+      "item": [
+        {
+          "name": "ACC-001 · Cliente accede a ruta de Administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-001 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ACC-001 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-003 · Ruta de Administrador sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-003 · Status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"ACC-003 · type /problems/authentication-required\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/authentication-required\"));",
+                  "pm.test(\"Header WWW-Authenticate: Bearer realm=urbanfix\", () => pm.expect(pm.response.headers.get(\"WWW-Authenticate\") || \"\").to.include('Bearer realm=\"urbanfix\"'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "ACC-004 · Ruta de Administrador con token inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-004 · Status 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"ACC-004 · type /problems/invalid-token\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/invalid-token\"));",
+                  "pm.test(\"Header WWW-Authenticate: Bearer realm=urbanfix\", () => pm.expect(pm.response.headers.get(\"WWW-Authenticate\") || \"\").to.include('Bearer realm=\"urbanfix\"'));",
+                  "pm.test(\"ACC-004 · WWW-Authenticate con error=invalid_token\", () => pm.expect(pm.response.headers.get(\"WWW-Authenticate\") || \"\").to.include('error=\"invalid_token\"'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "abc.def.ghi",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-005 · Administrador lista usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-005 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ACC-005 · lista con solo id, name, email, role, accountStatus y createdAt (sin phone ni passwordHash)\", () => { pm.expect(j).to.be.an(\"array\").and.not.empty; const keys = [\"accountStatus\",\"createdAt\",\"email\",\"id\",\"name\",\"role\"]; j.forEach(u => pm.expect(Object.keys(u).sort()).to.eql(keys)); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-006 · Técnico pendiente intenta operar con ofertas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-006 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ACC-006 · type /problems/technician-not-approved\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/technician-not-approved\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "Técnico PENDING (el de REG-007, todavía sin aprobar).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-009 · Cliente accede a ruta de Técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-009 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ACC-009 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Administración: aprobación de técnicos (ADM-006)",
+      "item": [
+        {
+          "name": "ADM-006.1 · Admin ve el perfil pendiente en el listado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-006.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "const p = (Array.isArray(j) ? j : []).find(t => t.id === pm.collectionVariables.get(\"techAId\")) || {};",
+                  "pm.test(\"ADM-006.1 · el técnico registrado figura en el listado\", () => pm.expect(p.id).to.eql(pm.collectionVariables.get(\"techAId\")));",
+                  "pm.test(\"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio\", () => { pm.expect(p.approvalStatus).to.eql(\"PENDING\"); pm.expect(p.specialties.map(s => s.category)).to.include(\"ELECTRICITY\"); pm.expect(p.specialties[0].licenseNumber).to.eql(\"MAT-0001\"); pm.expect(p.neighborhoods.map(n => n.id)).to.include(pm.collectionVariables.get(\"barrioId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/tecnicos",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "tecnicos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-006.2 · Admin consulta el detalle del perfil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-006.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "const p = j;",
+                  "pm.test(\"ADM-006 · perfil con approvalStatus PENDING, especialidad ELECTRICITY con matrícula y barrio\", () => { pm.expect(p.approvalStatus).to.eql(\"PENDING\"); pm.expect(p.specialties.map(s => s.category)).to.include(\"ELECTRICITY\"); pm.expect(p.specialties[0].licenseNumber).to.eql(\"MAT-0001\"); pm.expect(p.neighborhoods.map(n => n.id)).to.include(pm.collectionVariables.get(\"barrioId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/tecnicos/{{techAId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "tecnicos",
+                "{{techAId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-006.3 · Admin aprueba al técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-006.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-006.3 · approvalStatus APPROVED\", () => { pm.expect(j.id).to.eql(pm.collectionVariables.get(\"techAId\")); pm.expect(j.approvalStatus).to.eql(\"APPROVED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/tecnicos/{{techAId}}/aprobacion",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "tecnicos",
+                "{{techAId}}",
+                "aprobacion"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvalStatus\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ADM-006.4 · Repetir la aprobación (mismo valor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-006.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-006.4 · sigue APPROVED\", () => pm.expect(j.approvalStatus).to.eql(\"APPROVED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/tecnicos/{{techAId}}/aprobacion",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "tecnicos",
+                "{{techAId}}",
+                "aprobacion"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvalStatus\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Admin aprueba a Técnico B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Técnico B · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"PREP Técnico B · APPROVED\", () => pm.expect(j.approvalStatus).to.eql(\"APPROVED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/tecnicos/{{techBId}}/aprobacion",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "tecnicos",
+                "{{techBId}}",
+                "aprobacion"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approvalStatus\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "LOG-002 · Login exitoso (Técnico aprobado)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-002 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"LOG-002 · rol TECHNICIAN con approvalStatus APPROVED\", () => { pm.expect(j.user.role).to.eql(\"TECHNICIAN\"); pm.expect(j.user.technician.approvalStatus).to.eql(\"APPROVED\"); pm.expect(j.accessToken).to.be.a(\"string\").and.not.empty; });",
+                  "pm.collectionVariables.set(\"tokTechA\", j.accessToken || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailTechA}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ADM-006.5 · El técnico aprobado ya puede ver sus ofertas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-006.5 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-006.5 · devuelve una lista\", () => pm.expect(j).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "description": "Antes de la aprobación (ACC-006) devolvía 403.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-010 · Técnico aprobado accede a ruta de Cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-010 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ACC-010 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Solicitudes: creación, privacidad y flujo completo (SOL / FLU / EST / ADM)",
+      "item": [
+        {
+          "name": "SOL-001 · Técnico aprobado intenta crear una solicitud",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-001 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"SOL-001 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Necesito revisar un enchufe que dejó de funcionar.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-006 · Descripción de 19 caracteres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-006 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"SOL-006 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"SOL-006 · errors identifica description\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"description\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Revisar enchufe rot\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-009 · Descripción de 501 caracteres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-009 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"SOL-009 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"SOL-009 · errors identifica description\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"description\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"{{desc501}}\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-010 · Sin calle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-010 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"SOL-010 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"SOL-010 · errors identifica street\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"street\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Necesito revisar un enchufe que dejó de funcionar.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-012 · Cliente fuerza estado COMPLETED al crear",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-012 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"SOL-012 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"SOL-012 · errors identifica status\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"status\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Necesito revisar un enchufe que dejó de funcionar.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\",\n  \"status\": \"COMPLETED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-014 · Sin técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-014 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"SOL-014 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"SOL-014 · errors identifica technicianId\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"technicianId\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Necesito revisar un enchufe que dejó de funcionar.\",\n  \"preferredTime\": \"ANY\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOL-007 · Descripción de 20 caracteres (crea la solicitud principal)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-007 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"SOL-007 · status PENDING, header Location y oferta PENDING al técnico por 24 h\", () => { pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(pm.response.headers.get(\"Location\") || \"\").to.include(\"/api/solicitudes/\" + j.id); pm.expect(j.offer.status).to.eql(\"PENDING\"); pm.expect(j.offer.technicianId).to.eql(pm.collectionVariables.get(\"techAId\")); pm.expect(new Date(j.offer.expiresAt) - new Date(j.offer.createdAt)).to.eql(24 * 60 * 60 * 1000); });",
+                  "pm.collectionVariables.set(\"req1\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Revisar enchufe roto\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Cliente B crea su propia solicitud",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP Cliente B · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"reqB\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientB}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Se corta la luz de la cocina cada tanto.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-002.1 · Búsqueda de técnicos: aparece el aprobado y disponible, sin nombre ni teléfono",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-002.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-002.1 · incluye al técnico aprobado y ningún elemento trae name, phone ni email\", () => { pm.expect(j).to.be.an(\"array\"); pm.expect(j.map(t => t.id)).to.include(pm.collectionVariables.get(\"techAId\")); j.forEach(t => { pm.expect(t).to.have.all.keys(\"id\",\"specialties\",\"neighborhoods\"); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?category=ELECTRICITY&neighborhoodId={{barrioId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "ELECTRICITY"
+                },
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-002.2 · Búsqueda sin category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-002.2 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"FLU-002.2 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));",
+                  "pm.test(\"FLU-002.2 · errors identifica category\", () => pm.expect((j.errors || []).map(e => e.field)).to.include(\"category\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?neighborhoodId={{barrioId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-002.3 · Búsqueda con token de Técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-002.3 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"FLU-002.3 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?category=ELECTRICITY&neighborhoodId={{barrioId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "ELECTRICITY"
+                },
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOL-003 · Cada Cliente ve solo sus solicitudes (Cliente B)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-003 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"SOL-003 · Cliente B ve la suya y no la de Cliente A\", () => { const ids = j.map(s => s.id); pm.expect(ids).to.include(pm.collectionVariables.get(\"reqB\")); pm.expect(ids).to.not.include(pm.collectionVariables.get(\"req1\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOL-003 · Cada Cliente ve solo sus solicitudes (Cliente A, chequeo simétrico)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-003 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"SOL-003 · Cliente A ve la suya y no la de Cliente B\", () => { const ids = j.map(s => s.id); pm.expect(ids).to.include(pm.collectionVariables.get(\"req1\")); pm.expect(ids).to.not.include(pm.collectionVariables.get(\"reqB\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOL-004 · Cliente B pide por id la solicitud de Cliente A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-004 · Status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"SOL-004 · type /problems/not-found\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/not-found\"));",
+                  "pm.test(\"SOL-004 · no se filtran datos de la solicitud ajena\", () => pm.expect(JSON.stringify(j)).to.not.include(\"enchufe\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOL-004 · Control: Cliente A pide su propia solicitud",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"SOL-004 control · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"SOL-004 control · es la solicitud PENDING de A\", () => { pm.expect(j.id).to.eql(pm.collectionVariables.get(\"req1\")); pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(j.technicianId).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "CON-003 · Técnico B (sin relación) intenta aceptar una solicitud ofrecida al técnico A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"CON-003 · Status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"CON-003 · type /problems/not-found\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/not-found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "CON-003 · Verificación: la solicitud sigue PENDING y sin técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"CON-003 verif. · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CON-003 verif. · PENDING y technicianId null\", () => { pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(j.technicianId).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-007.1 · Técnico destinatario, antes de aceptar: sin dirección ni teléfono",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-007.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-007.1 · sin address ni clientPhone\", () => { pm.expect(j.address).to.not.exist; pm.expect(j.clientPhone).to.not.exist; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-007.2 · Cliente, antes de aceptar: sin teléfono del técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-007.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-007.2 · sin technicianPhone\", () => pm.expect(j.technicianPhone).to.not.exist);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-001.2 · Técnico acepta la oferta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-001.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-001.2 · ACCEPTED, técnico asignado, acceptedAt y oferta ACCEPTED\", () => { pm.expect(j.status).to.eql(\"ACCEPTED\"); pm.expect(j.technicianId).to.eql(pm.collectionVariables.get(\"techAId\")); pm.expect(j.acceptedAt).to.be.a(\"string\"); pm.expect(j.offer.status).to.eql(\"ACCEPTED\"); });",
+                  "pm.collectionVariables.set(\"acceptedAt1\", j.acceptedAt || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EST-005 · Reintento de aceptación del mismo técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"EST-005 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"EST-005 · mismo acceptedAt, sigue ACCEPTED\", () => { pm.expect(j.status).to.eql(\"ACCEPTED\"); pm.expect(j.acceptedAt).to.eql(pm.collectionVariables.get(\"acceptedAt1\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-007.3 · Técnico asignado: ve dirección y teléfono del cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-007.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-007.3 · address completa y clientPhone\", () => { pm.expect(j.status).to.eql(\"ACCEPTED\"); pm.expect(j.address.street).to.eql(\"Calle de prueba\"); pm.expect(j.address.streetNumber).to.eql(\"123\"); pm.expect(j.address.floor).to.eql(\"2\"); pm.expect(j.address.apartment).to.eql(\"B\"); pm.expect(j.clientPhone).to.eql(pm.collectionVariables.get(\"phone\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-007.4 · Cliente titular: ve nombre y teléfono del técnico tras aceptar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-007.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-007.4 · technicianName y technicianPhone\", () => { pm.expect(j.technicianName).to.be.a(\"string\").and.not.empty; pm.expect(j.technicianPhone).to.eql(pm.collectionVariables.get(\"phoneTech\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-007.5 · El listado del Cliente no trae el teléfono del técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-007.5 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-007.5 · ningún elemento trae technicianPhone\", () => j.forEach(s => pm.expect(s.technicianPhone).to.not.exist));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-001 · Admin lista todas las solicitudes, sin dirección ni teléfono",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-001 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-001 · lista con barrio, clientName y clientEmail; sin dirección ni teléfono\", () => { pm.expect(j).to.be.an(\"array\").and.not.empty; const mine = j.find(s => s.id === pm.collectionVariables.get(\"req1\")); pm.expect(mine, \"la solicitud principal figura\").to.exist; pm.expect(mine.neighborhoodName).to.be.a(\"string\"); pm.expect(mine.clientName).to.be.a(\"string\"); pm.expect(mine.clientEmail).to.be.a(\"string\"); j.forEach(s => pm.expect(s).to.not.have.any.keys(\"address\",\"clientPhone\",\"phone\",\"street\",\"streetNumber\",\"floor\",\"apartment\",\"directions\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-002 · Cliente no accede al listado administrativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-002 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ADM-002 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-002 · Técnico no accede al listado administrativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-002 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ADM-002 · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-002.4 · Mientras tiene un trabajo activo, el técnico no aparece en la búsqueda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-002.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-002.4 · el técnico A no figura\", () => pm.expect(j.map(t => t.id)).to.not.include(pm.collectionVariables.get(\"techAId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?category=ELECTRICITY&neighborhoodId={{barrioId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "ELECTRICITY"
+                },
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EST-003 · Cliente cancela una solicitud ACCEPTED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"EST-003 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"EST-003 · type /problems/invalid-state\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/invalid-state\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "cancelar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-009 · Técnico B intenta iniciar la solicitud de otro técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-009 · Status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"FLU-009 · type /problems/not-found\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/not-found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "iniciar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EST-004 · Completar una solicitud ACCEPTED sin iniciar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"EST-004 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"EST-004 · type /problems/invalid-state\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/invalid-state\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/completar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "completar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-001.3 · Técnico inicia el trabajo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-001.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-001.3 · IN_PROGRESS con updatedAt\", () => { pm.expect(j.status).to.eql(\"IN_PROGRESS\"); pm.expect(j.updatedAt).to.be.a(\"string\"); });",
+                  "pm.collectionVariables.set(\"updatedAt1\", j.updatedAt || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "iniciar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-001.3b · Reintento de inicio: 200 sin cambiar updatedAt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-001.3b · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-001.3b · mismo updatedAt\", () => { pm.expect(j.status).to.eql(\"IN_PROGRESS\"); pm.expect(j.updatedAt).to.eql(pm.collectionVariables.get(\"updatedAt1\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "iniciar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-001.4 · Técnico completa el trabajo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-001.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-001.4 · COMPLETED con completedAt\", () => { pm.expect(j.status).to.eql(\"COMPLETED\"); pm.expect(j.completedAt).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/completar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "completar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-001.5 · El Cliente ve la solicitud COMPLETED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-001.5 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-001.5 · COMPLETED con acceptedAt y technicianName\", () => { const s = j.find(x => x.id === pm.collectionVariables.get(\"req1\")) || {}; pm.expect(s.status).to.eql(\"COMPLETED\"); pm.expect(s.acceptedAt).to.be.a(\"string\"); pm.expect(s.technicianName).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-008.1 · Después de completar, el detalle del técnico no trae dirección ni teléfono",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-008.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-008.1 · sin address ni clientPhone\", () => { pm.expect(j.address).to.not.exist; pm.expect(j.clientPhone).to.not.exist; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-008.2 · Después de completar, el historial del técnico tampoco",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-008.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-008.2 · el trabajo figura COMPLETED, sin dirección ni teléfono\", () => { const s = j.find(x => x.id === pm.collectionVariables.get(\"req1\")) || {}; pm.expect(s.status).to.eql(\"COMPLETED\"); pm.expect(s.completedAt).to.be.a(\"string\"); j.forEach(x => pm.expect(x).to.not.have.any.keys(\"address\",\"clientPhone\",\"phone\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnico/trabajos",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnico",
+                "trabajos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-002.5 · Al completar, el técnico vuelve a aparecer en la búsqueda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-002.5 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-002.5 · el técnico A figura de nuevo\", () => pm.expect(j.map(t => t.id)).to.include(pm.collectionVariables.get(\"techAId\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?category=ELECTRICITY&neighborhoodId={{barrioId}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "ELECTRICITY"
+                },
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-005 · Admin intenta aceptar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-005 aceptar · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ADM-005 aceptar · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-005 · Admin intenta iniciar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-005 iniciar · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ADM-005 iniciar · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "iniciar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-005 · Admin intenta completar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-005 completar · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ADM-005 completar · type /problems/forbidden\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/forbidden\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req1}}/completar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req1}}",
+                "completar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Rechazo, reoferta y liberación de ofertas (FLU-003 a FLU-006)",
+      "item": [
+        {
+          "name": "PREP · Cliente A crea una solicitud para el técnico A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP req4 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"req4\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Hay un cortocircuito en el tablero del living.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-003.1 · El técnico rechaza la oferta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-003.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-003.1 · status REJECTED\", () => { pm.expect(j.requestId).to.eql(pm.collectionVariables.get(\"req4\")); pm.expect(j.status).to.eql(\"REJECTED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/rechazar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "rechazar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-003.2 · Reintento del rechazo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-003.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-003.2 · sigue REJECTED\", () => pm.expect(j.status).to.eql(\"REJECTED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/rechazar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "rechazar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-003.3 · La solicitud vuelve a PENDING sin técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-003.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-003.3 · PENDING y technicianId null\", () => { pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(j.technicianId).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-003.4 · El técnico que rechazó ya no ve la oferta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-003.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-003.4 · la solicitud no figura en sus ofertas\", () => pm.expect(j.map(s => s.id)).to.not.include(pm.collectionVariables.get(\"req4\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-003.5 · Búsqueda con requestId: el técnico que rechazó queda excluido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-003.5 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-003.5 · no aparece el técnico A y sí el B\", () => { const ids = j.map(t => t.id); pm.expect(ids).to.not.include(pm.collectionVariables.get(\"techAId\")); pm.expect(ids).to.include(pm.collectionVariables.get(\"techBId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/tecnicos?category=ELECTRICITY&neighborhoodId={{barrioId}}&requestId={{req4}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "tecnicos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "ELECTRICITY"
+                },
+                {
+                  "key": "neighborhoodId",
+                  "value": "{{barrioId}}"
+                },
+                {
+                  "key": "requestId",
+                  "value": "{{req4}}"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-004 · Elegir de nuevo al técnico que rechazó",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-004 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"FLU-004 · type /problems/technician-excluded\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/technician-excluded\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/ofertas",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "ofertas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-005.1 · Reofertar a otro técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-005.1 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"FLU-005.1 · oferta PENDING al técnico B, vence a las 24 h\", () => { pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(j.requestId).to.eql(pm.collectionVariables.get(\"req4\")); pm.expect(j.technicianId).to.eql(pm.collectionVariables.get(\"techBId\")); pm.expect(new Date(j.expiresAt) - new Date(j.createdAt)).to.eql(24 * 60 * 60 * 1000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/ofertas",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "ofertas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianId\": \"{{techBId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-005.2 · Segunda oferta mientras hay una vigente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-005.2 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"FLU-005.2 · type /problems/active-offer-exists\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/active-offer-exists\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/ofertas",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "ofertas"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"technicianId\": \"{{techBId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PREP · Cliente A crea otra solicitud para el técnico B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP req5 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"req5\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Un tomacorriente hace chispas al enchufar.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techBId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-006.1 · El técnico B (con dos ofertas) acepta una",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-006.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-006.1 · ACCEPTED\", () => pm.expect(j.status).to.eql(\"ACCEPTED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req5}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req5}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-006.2 · La otra oferta del técnico B fue liberada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-006.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-006.2 · la solicitud de la oferta liberada ya no figura en sus ofertas\", () => pm.expect(j.map(s => s.id)).to.not.include(pm.collectionVariables.get(\"req4\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-006.3 · Aceptar la oferta liberada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-006.3 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"FLU-006.3 · type offer-not-available (inferencia del Contrato bloque 14; si es technician-unavailable, registrarlo y consultar a Backend)\", () => pm.expect([\"/problems/offer-not-available\",\"/problems/technician-unavailable\"]).to.include(j.type));",
+                  "console.log(\"FLU-006.3 type obtenido: \" + j.type);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-006.4 · La solicitud liberada sigue PENDING y sin técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-006.4 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-006.4 · PENDING y technicianId null\", () => { pm.expect(j.status).to.eql(\"PENDING\"); pm.expect(j.technicianId).to.eql(null); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req4}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req4}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PREP · Técnico B inicia su trabajo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP · Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req5}}/iniciar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req5}}",
+                "iniciar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PREP · Técnico B completa su trabajo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP · Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req5}}/completar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req5}}",
+                "completar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 · Cancelación (FLU-010, EST-001, ADM-003, ADM-004)",
+      "item": [
+        {
+          "name": "PREP · Cliente A crea una solicitud (para cancelar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP req2 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"req2\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"Necesito cambiar una llave térmica vieja.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "FLU-010.1 · Cliente cancela una solicitud PENDING",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-010.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-010.1 · CANCELLED, cancelledAt y cancelledById del Cliente\", () => { pm.expect(j.status).to.eql(\"CANCELLED\"); pm.expect(j.cancelledAt).to.be.a(\"string\"); pm.expect(j.cancelledById).to.eql(pm.collectionVariables.get(\"clientAId\")); });",
+                  "pm.collectionVariables.set(\"cancelledAt2\", j.cancelledAt || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req2}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req2}}",
+                "cancelar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-010.2 · Reintento de cancelación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-010.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-010.2 · misma cancelación original\", () => { pm.expect(j.status).to.eql(\"CANCELLED\"); pm.expect(j.cancelledAt).to.eql(pm.collectionVariables.get(\"cancelledAt2\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req2}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req2}}",
+                "cancelar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "FLU-010.3 · El técnico destinatario ya no ve la solicitud cancelada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"FLU-010.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"FLU-010.3 · no figura en sus ofertas\", () => pm.expect(j.map(s => s.id)).to.not.include(pm.collectionVariables.get(\"req2\")));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EST-001 · Aceptar una solicitud CANCELADA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"EST-001 · Status 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"EST-001 · type offer-not-available o invalid-state (ambos válidos, confirmado por Backend 19/12/2026)\", () => pm.expect([\"/problems/offer-not-available\",\"/problems/invalid-state\"], \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.include(j.type));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req2}}/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req2}}",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "EST-001 · Verificación: sigue CANCELLED",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"EST-001 verif. · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"EST-001 verif. · CANCELLED\", () => pm.expect(j.status).to.eql(\"CANCELLED\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req2}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req2}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PREP · Cliente A crea una solicitud (para que la cancele el Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP req3 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"req3\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"El timbre de la entrada dejó de sonar.\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ADM-003 · Admin cancela una solicitud PENDING",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-003 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-003 · CANCELLED con cancelledById = id del Admin\", () => { pm.expect(j.status).to.eql(\"CANCELLED\"); pm.expect(j.cancelledById).to.eql(pm.collectionVariables.get(\"adminId\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req3}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req3}}",
+                "cancelar"
+              ]
+            },
+            "description": "Caso que falló el 12/12 (500 internal-error). Es la reprueba.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-004 · El Cliente ve el cambio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-004 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-004 · CANCELLED con cancelledAt\", () => { pm.expect(j.status).to.eql(\"CANCELLED\"); pm.expect(j.cancelledAt).to.be.a(\"string\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{req3}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{req3}}"
+              ]
+            },
+            "description": "Si ADM-003 sigue fallando, este caso queda Bloqueado por ese bug.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 · Suspensión y reactivación (ADM-007, ACC-008, LOG-013)",
+      "item": [
+        {
+          "name": "ADM-007.0 · Control: el Cliente S opera antes de ser suspendido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-007.0 · Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientS}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-007.1 · Admin suspende la cuenta del Cliente S",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-007.1 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-007.1 · CLIENT SUSPENDED\", () => { pm.expect(j.role).to.eql(\"CLIENT\"); pm.expect(j.accountStatus).to.eql(\"SUSPENDED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios/{{clientSId}}/suspender",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios",
+                "{{clientSId}}",
+                "suspender"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ACC-008 · Cuenta suspendida con JWT todavía vigente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ACC-008 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"ACC-008 · type /problems/account-suspended\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/account-suspended\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/mias",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "mias"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientS}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "LOG-013 · Login con cuenta suspendida (credenciales correctas)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"LOG-013 · Status 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"LOG-013 · type /problems/account-suspended\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/account-suspended\"));",
+                  "pm.test(\"LOG-013 · sin accessToken\", () => pm.expect(j.accessToken).to.be.undefined);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientS}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ADM-007.2 · Admin reactiva la cuenta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-007.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-007.2 · ACTIVE\", () => pm.expect(j.accountStatus).to.eql(\"ACTIVE\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios/{{clientSId}}/reactivar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios",
+                "{{clientSId}}",
+                "reactivar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ADM-007.3 · La cuenta reactivada inicia sesión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"ADM-007.3 · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"ADM-007.3 · devuelve accessToken\", () => pm.expect(j.accessToken).to.be.a(\"string\").and.not.empty);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/auth/login",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailClientS}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · Robustez (HRD)",
+      "item": [
+        {
+          "name": "HRD-001.1 · UUID mal formado en la ruta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"HRD-001.1 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"HRD-001.1 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/abc",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "abc"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HRD-001.2 · UUID válido que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"HRD-001.2 · Status 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"HRD-001.2 · type /problems/not-found\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/not-found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/00000000-0000-4000-8000-0000000000ff",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "00000000-0000-4000-8000-0000000000ff"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HRD-001.3 · UUID mal formado en una operación del técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"HRD-001.3 · Status 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"HRD-001.3 · type /problems/validation-error\", () => pm.expect(j.type, \"type obtenido: \" + j.type + \" | detail: \" + j.detail).to.eql(\"/problems/validation-error\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/abc/aceptar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "abc",
+                "aceptar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokTechA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "HRD-002.1 · Descripción con caracteres especiales",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"HRD-002.1 · Status 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"reqSpecial\", j.id || \"\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"ELECTRICITY\",\n  \"neighborhoodId\": \"{{barrioId}}\",\n  \"street\": \"Calle de prueba\",\n  \"streetNumber\": \"123\",\n  \"floor\": \"2\",\n  \"apartment\": \"B\",\n  \"directions\": \"Tocar el timbre del departamento.\",\n  \"description\": \"<script>alert(1)</script> Necesito revisar el enchufe ' \\\" ; -- 😀\",\n  \"preferredTime\": \"ANY\",\n  \"technicianId\": \"{{techAId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "HRD-002.2 · El texto se devuelve sin alterar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"HRD-002.2 · Status 200\", () => pm.response.to.have.status(200));",
+                  "const esperado = \"<script>alert(1)</script> Necesito revisar el enchufe ' \\\" ; -- 😀\";",
+                  "pm.test(\"HRD-002.2 · description idéntica a la enviada\", () => pm.expect(j.description).to.eql(esperado));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{reqSpecial}}",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{reqSpecial}}"
+              ]
+            },
+            "description": "Falta la parte visual: abrirla en la interfaz (Cliente y Técnico) y confirmar que se ve como texto y no se ejecuta.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PREP · Cancelar la solicitud de HRD-002",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"PREP · Status 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/solicitudes/{{reqSpecial}}/cancelar",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "solicitudes",
+                "{{reqSpecial}}",
+                "cancelar"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokClientA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 · Verificaciones finales",
+      "item": [
+        {
+          "name": "REG · Ninguna cuenta de los casos negativos fue creada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let j = {}; try { j = pm.response.json(); } catch (e) {}",
+                  "pm.test(\"REG verif. · Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"REG verif. · no existe ninguna cuenta qa.neg-* de esta corrida (REG-013, 015, 017, 018, 022, 023, 024, 054, 056)\", () => { const run = pm.collectionVariables.get(\"runId\"); const creadas = j.filter(u => u.email.toLowerCase().includes(\"qa.neg-\") && u.email.includes(run)).map(u => u.email); pm.expect(creadas).to.eql([]); });",
+                  "pm.test(\"REG verif. · el email duplicado de REG-002 no creó una segunda cuenta\", () => { const run = pm.collectionVariables.get(\"runId\"); pm.expect(j.filter(u => u.email === \"qa.clienta.\" + run + \"@test.com\").length).to.eql(1); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/admin/usuarios",
+              "host": [
+                "{{BASE_URL}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Se ejecuta después de CADA request de la colección (pasada transversal de robustez).",
+          "pm.test('Transversal · no responde 500', () => pm.expect(pm.response.code).to.not.eql(500));",
+          "pm.test('Transversal · la respuesta no expone passwordHash', () => pm.expect(pm.response.text()).to.not.match(/passwordHash/i));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "",
+      "type": "string",
+      "description": "Dirección del servidor, sin /api al final (ej. https://...). Si tu environment ya define BASE_URL, ese valor tiene prioridad."
+    },
+    {
+      "key": "ADMIN_EMAIL",
+      "value": "",
+      "type": "string",
+      "description": "Email de la cuenta Admin A1 (documento de cuentas QA). Completalo solo en Current value."
+    },
+    {
+      "key": "ADMIN_PASSWORD",
+      "value": "",
+      "type": "string",
+      "description": "Contraseña de A1. Completala solo en Current value; no la subas a GitHub."
+    },
+    {
+      "key": "password",
+      "value": "Clave1234",
+      "type": "string"
+    },
+    {
+      "key": "phone",
+      "value": "+5491164004700",
+      "type": "string"
+    },
+    {
+      "key": "phoneTech",
+      "value": "+5491122222222",
+      "type": "string"
+    },
+    {
+      "key": "runId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailClientA",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailClientB",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailClientS",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailTechA",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "emailTechB",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokClientA",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokClientB",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokClientS",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokTechA",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokTechB",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokAdmin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientAId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientBId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientSId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "techAId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "techBId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "barrioId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "req1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "req2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "req3",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "req4",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "req5",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reqB",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reqSpecial",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "acceptedAt1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "updatedAt1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cancelledAt2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "desc501",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
